@@ -638,18 +638,29 @@ ul { margin: 0; padding: 0; list-style: none; }
     }
   });
 
-  // نموذج الانضمام: التحقق من الحقول في المتصفح فقط.
-  // لإرسال الطلبات فعلياً يجب ربط النموذج بخادم أو خدمة نماذج.
+  // نموذج الانضمام المطور للإرسال إلى تليغرام
   var form = document.getElementById('joinForm');
   var status = document.getElementById('formStatus');
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+
+    // جلب قيم الحقول الأساسية والاختيارية
     var name = document.getElementById('fname').value.trim();
     var email = document.getElementById('femail').value.trim();
     var place = document.getElementById('fplace').value.trim();
     var agree = document.getElementById('fagree').checked;
+    
+    // جلب الهاتف والسبب (إذا كانت الـ ID مطابقة في الـ HTML لديك)
+    var phoneInput = document.getElementById('fphone');
+    var reasonInput = document.getElementById('freason');
+    var phone = phoneInput ? phoneInput.value.trim() : 'غير محدد';
+    var reason = reasonInput ? reasonInput.value.trim() : 'غير محدد';
+
     var okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     status.hidden = false;
+
+    // 1. التحقق من الحقول
     if (!name || !place || !okEmail) {
       status.className = 'form-status error';
       status.textContent = 'يرجى تعبئة الاسم والبريد الإلكتروني الصحيح وبلد الإقامة.';
@@ -660,11 +671,56 @@ ul { margin: 0; padding: 0; list-style: none; }
       status.textContent = 'يرجى الموافقة على الالتزام بالميثاق لمتابعة الطلب.';
       return;
     }
+
+    // 2. تحديث الحالة إلى جاري الإرسال
     status.className = 'form-status';
-    status.textContent = 'شكراً ' + name + '، تم تسجيل طلب انضمامك وسنتواصل معك قريباً.';
-    form.reset();
+    status.textContent = 'جاري إرسال طلبك، يرجى الانتظار...';
+
+    // بيانات تليغرام الخاصة بك
+    var telegramToken = '8707663297:AAH1Ibk3tVKzwkTi7wRncS68wAA13hCkxoQ';
+    var chatId = '8272720130';
+
+    // صياغة نص الرسالة المراد إرسالها
+    var message = 
+      "🔔 *طلب انضمام جديد للحزب* 🔔\n\n" +
+      "👤 *الاسم الكامل:* " + name + "\n" +
+      "📧 *البريد الإلكتروني:* " + email + "\n" +
+      "📍 *بلد الإقامة والمدينة:* " + place + "\n" +
+      "📞 *رقم الهاتف:* " + phone + "\n" +
+      "📝 *سبب الرغبة في الانضمام:* " + reason;
+
+    var url = 'https://telegram.org' + telegramToken + '/sendMessage';
+
+    // 3. إرسال البيانات إلى تليغرام API
+    fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            chat_id: chatId,
+            text: message,
+            parse_mode: 'Markdown'
+        })
+    })
+    .then(function(response) { return response.json(); })
+    .then(function(data) {
+        if (data.ok) {
+            status.className = 'form-status success'; // يمكنك إضافة تنسيق للنجاح في الـ CSS
+            status.textContent = 'شكراً ' + name + '، تم تسجيل طلب انضمامك بنجاح وسنتواصل معك قريباً.';
+            form.reset();
+        } else {
+          status.className = 'form-status error';
+          status.textContent = 'حدث خطأ في النظام أثناء إرسال البيانات، يرجى المحاولة لاحقاً.';
+          console.error('Telegram Error:', data);
+        }
+    })
+    .catch(function(error) {
+        status.className = 'form-status error';
+        status.textContent = 'فشل الاتصال بالخادم، يرجى التحقق من اتصال الإنترنت.';
+        console.error('Fetch Error:', error);
+    });
   });
 })();
 </script>
+
 </body>
 </html>
