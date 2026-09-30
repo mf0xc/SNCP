@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>حزب الميثاق القومي السوري</title>
+<meta name="description" content="حزب الميثاق القومي السوري: حزب وطني يميني معتدل، معارض، يرى في سوريا الطبيعية وحدة جغرافية وتاريخية وحضارية واحدة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #0A6B3B;
+  --green-dark: #06482A;
+  --green-tint: #EEF5F0;
+  --line: #CFE0D5;
+  --black: #000000;
+  --white: #FFFFFF;
+  --red: #C8102E;
+  --red-dark: #9E0D24;
+  --display: 'Reem Kufi', 'Noto Kufi Arabic', Tahoma, Arial, sans-serif;
+  --body: 'Noto Naskh Arabic', 'Traditional Arabic', 'Simplified Arabic', Tahoma, serif;
+  --header-h: 76px;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + var(--header-h)); }
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--body);
+  font-size: 1.15rem;
+  line-height: 2;
+  -webkit-text-size-adjust: 100%;
+}
+img, svg { max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.35; margin: 0; }
+p { margin: 0 0 1rem; }
+ul { margin: 0; padding: 0; list-style: none; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+.container { width: min(1140px, 100% - 2.5rem); margin-inline: auto; }
+.section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.section-title { font-size: clamp(1.9rem, 4vw, 2.8rem); color: var(--green); margin-bottom: 1rem; }
+.lead { font-size: 1.3rem; max-width: 62ch; }
+
+/* ---------- Flag ribbon ---------- */
+.ribbon {
+  height: 16px;
+  background: linear-gradient(to bottom, var(--green) 0 33.34%, var(--white) 0 66.67%, var(--black) 0);
+  border-block: 1px solid var(--line);
+}
+
+/* ---------- Buttons (red) ---------- */
+.btn {
+  display: inline-block;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  line-height: 1.2;
+  padding: 0.85rem 1.7rem;
+  background: var(--red);
+  color: var(--white);
+  border: 2px solid var(--red);
+  border-radius: 4px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.btn:hover { background: var(--red-dark); border-color: var(--red-dark); }
+.btn-ring { border-color: var(--white); }
+.btn-ring:hover { border-color: var(--white); }
+.btn-outline { background: transparent; color: var(--red); }
+.btn-outline:hover { background: var(--red); color: var(--white); border-color: var(--red); }
+.btn-outline-light { background: transparent; color: var(--white); border-color: var(--white); }
+.btn-outline-light:hover { background: var(--white); color: var(--red); border-color: var(--white); }
+.btn-sm { padding: 0.6rem 1.2rem; font-size: 1rem; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 50;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; min-height: var(--header-h); }
+.brand { display: flex; align-items: center; gap: .75rem; text-decoration: none; }
+.brand-mark { width: 58px; height: 52px; flex: none; }
+.brand-name { font-family: var(--display); font-weight: 700; font-size: 1.25rem; color: var(--green); line-height: 1.25; }
+.nav { display: flex; align-items: center; gap: 1.4rem; }
+.nav a:not(.btn) { font-family: var(--display); font-weight: 500; font-size: 1.02rem; text-decoration: none; padding: .3rem 0; border-bottom: 2px solid transparent; }
+.nav a:not(.btn):hover { border-bottom-color: var(--green); color: var(--green); }
+.nav-toggle {
+  display: none;
+  background: none; border: 2px solid var(--green); border-radius: 4px;
+  width: 46px; height: 46px; cursor: pointer; padding: 0; color: var(--green);
+}
+.nav-toggle span, .nav-toggle span::before, .nav-toggle span::after {
+  display: block; width: 22px; height: 2px; background: currentColor; margin-inline: auto; position: relative;
+}
+.nav-toggle span::before, .nav-toggle span::after { content: ""; position: absolute; inset-inline-start: 0; }
+.nav-toggle span::before { top: -7px; }
+.nav-toggle span::after { top: 7px; }
+
+/* ---------- Hero ---------- */
+.hero { background: var(--green); color: var(--white); }
+.hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding-block: clamp(3rem, 7vw, 6rem); }
+.hero h1 { font-size: clamp(2.7rem, 6.4vw, 5rem); line-height: 1.25; margin-bottom: 1.25rem; }
+.hero p { font-size: 1.28rem; max-width: 52ch; margin-bottom: 2rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+.hero-strip { background: var(--green-dark); }
+.hero-strip ul { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; padding-block: 1rem; font-family: var(--display); font-size: 1.1rem; }
+.hero-strip li { position: relative; padding-inline-start: 1.6rem; }
+.hero-strip li::before { content: ""; position: absolute; inset-inline-start: 0; top: 50%; width: 10px; height: 10px; background: var(--red); border: 2px solid var(--white); border-radius: 50%; transform: translateY(-50%); }
+
+/* ---------- About ---------- */
+.about-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+.about-note { border-inline-start: 6px solid var(--green); padding-inline-start: 1.25rem; font-family: var(--display); font-size: 1.35rem; line-height: 1.7; }
+
+/* ---------- Charter ---------- */
+.charter { background: var(--green-tint); }
+.charter-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem clamp(2rem, 6vw, 4.5rem); margin-top: 2.5rem; }
+.article { border-top: 4px solid var(--green); padding-top: 1rem; }
+.article h3 { font-size: 1.5rem; color: var(--green); }
+.article .art-no { display: block; font-family: var(--display); font-size: 1rem; color: var(--black); font-weight: 500; margin-bottom: .2rem; }
+.article p { margin: .5rem 0 0; }
+
+/* ---------- Greater Syria ---------- */
+.syria { background: var(--green); color: var(--white); }
+.syria .section-title { color: var(--white); }
+.syria .lead { margin-bottom: 2.5rem; }
+.region-list { border-top: 2px solid var(--white); }
+.region { display: grid; grid-template-columns: 220px 1fr; gap: 1rem 2rem; align-items: baseline; padding-block: 1.25rem; border-bottom: 1px solid rgba(255,255,255,.45); }
+.region h3 { font-size: 1.9rem; }
+.region p { margin: 0; }
+.syria-method { margin-top: 2.5rem; background: var(--white); color: var(--black); padding: 1.5rem 1.75rem; border-inline-start: 8px solid var(--red); }
+.syria-method h3 { font-size: 1.35rem; color: var(--green); margin-bottom: .4rem; }
+.syria-method p { margin: 0; }
+
+/* ---------- Positions ---------- */
+.positions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem clamp(2rem, 6vw, 4.5rem); margin-top: 2.5rem; }
+.position { border-inline-start: 6px solid var(--green); padding-inline-start: 1.5rem; }
+.position h3 { font-size: 1.6rem; margin-bottom: .5rem; }
+.position p { margin: 0; }
+
+/* ---------- Program ---------- */
+.program { background: var(--green-tint); }
+.program-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem clamp(1.5rem, 4vw, 3rem); margin-top: 2.5rem; }
+.program-block h3 { font-size: 1.45rem; color: var(--green); padding-bottom: .5rem; margin-bottom: .75rem; border-bottom: 3px solid var(--green); }
+.program-block li { position: relative; padding-inline-start: 1.4rem; line-height: 1.85; margin-bottom: .55rem; }
+.program-block li::before { content: ""; position: absolute; inset-inline-start: 0; top: .85em; width: 8px; height: 8px; background: var(--red); transform: rotate(45deg); }
+
+/* ---------- Statements ---------- */
+.statements { margin-top: 2rem; border-top: 2px solid var(--green); }
+.statement { padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
+.statement h3 { font-size: 1.45rem; margin-bottom: .35rem; }
+.statement p { margin: 0; max-width: 75ch; }
+
+/* ---------- Join ---------- */
+.join { background: var(--green-tint); }
+.join-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+.join-form { background: var(--white); border: 1px solid var(--line); border-top: 6px solid var(--green); padding: clamp(1.25rem, 3vw, 2.25rem); }
+.field { margin-bottom: 1.15rem; }
+.field label { display: block; font-family: var(--display); font-weight: 500; font-size: 1.05rem; margin-bottom: .25rem; }
+.field input[type="text"], .field input[type="email"], .field input[type="tel"], .field textarea {
+  width: 100%; font: inherit; font-size: 1.1rem; line-height: 1.6;
+  padding: .65rem .9rem; color: var(--black); background: var(--white);
+  border: 2px solid #9DB8A6; border-radius: 4px;
+}
+.field textarea { min-height: 120px; resize: vertical; }
+.field input:focus, .field textarea:focus { border-color: var(--green); outline: 3px solid rgba(10,107,59,.25); outline-offset: 0; }
+.check { display: flex; gap: .7rem; align-items: flex-start; margin-bottom: 1.4rem; font-size: 1.05rem; line-height: 1.8; }
+.check input { width: 22px; height: 22px; margin-top: .45rem; accent-color: var(--green); flex: none; }
+.form-status { margin-top: 1rem; padding: .9rem 1.1rem; border-inline-start: 6px solid var(--green); background: var(--green-tint); font-weight: 600; }
+.form-status[hidden] { display: none; }
+.form-status.error { border-color: var(--red); background: #FBEAEC; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--green-dark); color: var(--white); padding-top: 3.5rem; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 2.5rem; padding-bottom: 2.5rem; }
+.footer-brand { font-family: var(--display); font-size: 1.6rem; margin-bottom: .5rem; }
+.footer-grid h4 { font-family: var(--display); font-size: 1.15rem; margin: 0 0 .75rem; }
+.footer-grid li { margin-bottom: .3rem; }
+.footer-grid a { text-decoration: none; border-bottom: 1px solid transparent; }
+.footer-grid a:hover { border-bottom-color: var(--white); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.3); padding-block: 1.25rem; font-size: 1rem; }
+
+
+/* ---------- Refinements ---------- */
+.site-header { box-shadow: 0 2px 14px rgba(0,0,0,.06); }
+.hero {
+  background-color: var(--green);
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(255,255,255,.10), transparent 45%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.09' stroke-width='1.2'%3E%3Cpath d='M45 5 L85 45 L45 85 L5 45 Z'/%3E%3Cpath d='M45 25 L65 45 L45 65 L25 45 Z'/%3E%3Cpath d='M0 0 L5 5 M90 0 L85 5 M0 90 L5 85 M90 90 L85 85'/%3E%3C/g%3E%3C/svg%3E");
+}
+.logo-panel {
+  justify-self: center; width: min(100%, 470px); background: var(--white); border-radius: 50% 50% 50% 50% / 46% 46% 54% 54%;
+  padding: clamp(1.5rem, 4vw, 2.6rem); aspect-ratio: 1 / 1; display: grid; place-items: center;
+  box-shadow: 0 0 0 10px rgba(255,255,255,.18), 0 26px 50px rgba(0,0,0,.30);
+}
+.logo-panel svg { width: 100%; height: auto; display: block; }
+.hero h1 { text-shadow: 0 2px 18px rgba(0,0,0,.18); }
+.section-title { position: relative; padding-bottom: .7rem; }
+.section-title::after { content: ""; position: absolute; inset-inline-start: 0; bottom: 0; width: 72px; height: 5px; background: var(--red); }
+.syria .section-title::after { background: var(--white); }
+.article, .program-block { background: var(--white); padding: 1.25rem 1.4rem 1.4rem; box-shadow: 0 6px 22px rgba(6,72,42,.08); transition: transform .2s ease, box-shadow .2s ease; }
+.article:hover, .program-block:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(6,72,42,.15); }
+.program-block h3 { border-bottom-width: 2px; }
+.position { background: var(--green-tint); padding: 1.4rem 1.6rem 1.5rem; }
+.statement { transition: background-color .2s ease; padding-inline: 1rem; }
+.statement:hover { background: var(--green-tint); }
+.region { transition: background-color .2s ease; padding-inline: .75rem; }
+.region:hover { background: rgba(255,255,255,.08); }
+.footer-logo { width: 96px; height: auto; display: block; background: var(--white); border-radius: 12px; padding: 8px; margin-bottom: 1rem; }
+@media (prefers-reduced-motion: reduce) { .article, .program-block, .statement, .region { transition: none; } .article:hover, .program-block:hover { transform: none; } }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .nav-toggle { display: block; }
+  .nav {
+    display: none; position: absolute; inset-inline: 0; top: 100%;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--white); border-bottom: 1px solid var(--line); padding: .75rem 1.25rem 1.25rem;
+  }
+  .nav.open { display: flex; }
+  .nav a:not(.btn) { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+  .nav .btn { margin-top: 1rem; text-align: center; }
+  .hero-grid, .about-grid, .join-grid { grid-template-columns: 1fr; }
+  .program-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid > :first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 680px) {
+  body { font-size: 1.08rem; }
+  .charter-list, .positions-grid, .program-grid, .footer-grid { grid-template-columns: 1fr; }
+  .region { grid-template-columns: 1fr; gap: .2rem; }
+  .region h3 { font-size: 1.6rem; }
+  .hero-actions .btn { flex: 1 1 100%; text-align: center; }
+  .brand-name { font-size: 1.05rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="logo" viewBox="0 0 679 602">
+<defs>
+ <linearGradient id="mapfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A5F35"/><stop offset="1" stop-color="#043D23"/></linearGradient>
+ <clipPath id="mapclip"><path d="M72.6,187.7 C74.6,185.6 77.3,181.7 81.4,178.3 C85.4,175.0 99.0,162.3 106.0,159.6 C113.0,156.9 136.1,159.2 139.4,155.4 C142.8,151.7 133.3,133.6 134.2,128.4 C135.0,123.2 141.9,114.0 146.5,111.8 C151.0,109.5 164.2,109.6 172.0,109.7 C179.8,109.8 202.6,114.7 211.6,112.8 C220.6,110.9 238.9,97.2 246.8,94.1 C254.7,91.0 268.1,85.4 277.6,86.8 C287.1,88.2 316.0,102.8 326.0,105.5 C336.0,108.3 351.7,109.7 361.2,109.7 C370.7,109.7 396.0,107.6 405.2,105.5 C414.4,103.4 427.2,96.6 437.8,92.0 C448.3,87.4 481.3,69.9 493.2,67.0 C505.1,64.2 527.7,68.2 537.2,68.1 C546.7,68.0 564.0,67.1 572.4,66.0 C580.8,64.9 599.6,58.8 607.6,58.7 C615.6,58.6 638.8,60.3 639.3,65.0 C639.8,69.6 620.6,88.6 612.0,97.2 C603.4,105.8 575.1,126.7 568.0,136.7 C560.9,146.7 556.2,168.3 553.0,180.4 C549.9,192.5 543.7,224.5 541.6,237.6 C539.5,250.7 538.6,276.7 535.4,289.6 C532.3,302.5 524.5,333.5 515.2,344.7 C505.9,356.0 472.3,374.5 458.0,383.2 C443.7,391.9 412.3,409.0 396.4,417.5 C380.5,426.0 338.8,446.2 325.1,453.9 C311.4,461.7 292.5,475.1 282.0,482.0 C271.5,488.9 247.5,504.3 238.0,511.1 C228.5,518.0 210.7,533.1 202.8,539.2 C194.9,545.3 181.0,560.0 172.0,562.1 C163.0,564.2 138.0,559.3 128.0,556.9 C118.0,554.5 95.8,545.3 88.4,542.3 C81.0,539.3 71.2,534.4 66.4,531.9 C61.6,529.4 51.1,525.6 48.8,521.5 C46.5,517.4 46.3,503.6 47.0,497.6 C47.8,491.6 52.6,477.2 55.0,471.6 C57.3,466.0 63.7,455.2 66.4,450.8 C69.1,446.4 74.7,439.6 77.8,435.2 C81.0,430.8 88.6,420.6 92.8,414.4 C97.0,408.2 109.3,390.1 113.0,383.2 C116.7,376.3 123.2,363.1 123.6,357.2 C124.0,351.3 118.7,338.7 116.6,334.3 C114.4,330.0 110.6,322.3 106.0,320.8 C101.4,319.3 82.4,325.0 77.8,321.8 C73.3,318.7 68.7,301.5 68.2,294.8 C67.6,288.1 72.8,271.9 73.4,265.7 C74.1,259.4 75.0,247.4 73.4,242.8 C71.9,238.2 62.1,230.7 60.2,227.2 C58.3,223.7 57.1,217.4 57.6,213.7 C58.1,209.9 62.8,199.1 64.6,196.0 C66.4,192.9 70.6,189.8 72.6,187.7 Z"/></clipPath>
+ <linearGradient id="foldDark" gradientUnits="userSpaceOnUse" x1="-100" y1="0" x2="779" y2="0"><stop stop-color='#000' offset="0.0000" stop-opacity="0.000"/><stop stop-color='#000' offset="0.0136" stop-opacity="0.000"/><stop stop-color='#000' offset="0.0273" stop-opacity="0.000"/><stop stop-color='#000' offset="0.0409" stop-opacity="0.000"/><stop stop-color='#000' offset="0.0546" stop-opacity="0.000"/><stop stop-color='#000' offset="0.0682" stop-opacity="0.000"/><stop stop-color='#000' offset="0.0819" stop-opacity="0.000"/><stop stop-color='#000' offset="0.0955" stop-opacity="0.000"/><stop stop-color='#000' offset="0.1092" stop-opacity="0.000"/><stop stop-color='#000' offset="0.1228" stop-opacity="0.000"/><stop stop-color='#000' offset="0.1365" stop-opacity="0.000"/><stop stop-color='#000' offset="0.1501" stop-opacity="0.000"/><stop stop-color='#000' offset="0.1638" stop-opacity="0.000"/><stop stop-color='#000' offset="0.1774" stop-opacity="0.020"/><stop stop-color='#000' offset="0.1911" stop-opacity="0.086"/><stop stop-color='#000' offset="0.2047" stop-opacity="0.157"/><stop stop-color='#000' offset="0.2184" stop-opacity="0.223"/><stop stop-color='#000' offset="0.2320" stop-opacity="0.278"/><stop stop-color='#000' offset="0.2457" stop-opacity="0.318"/><stop stop-color='#000' offset="0.2593" stop-opacity="0.338"/><stop stop-color='#000' offset="0.2730" stop-opacity="0.337"/><stop stop-color='#000' offset="0.2866" stop-opacity="0.315"/><stop stop-color='#000' offset="0.3002" stop-opacity="0.274"/><stop stop-color='#000' offset="0.3139" stop-opacity="0.218"/><stop stop-color='#000' offset="0.3275" stop-opacity="0.151"/><stop stop-color='#000' offset="0.3412" stop-opacity="0.080"/><stop stop-color='#000' offset="0.3548" stop-opacity="0.015"/><stop stop-color='#000' offset="0.3685" stop-opacity="0.000"/><stop stop-color='#000' offset="0.3821" stop-opacity="0.000"/><stop stop-color='#000' offset="0.3958" stop-opacity="0.000"/><stop stop-color='#000' offset="0.4094" stop-opacity="0.000"/><stop stop-color='#000' offset="0.4231" stop-opacity="0.000"/><stop stop-color='#000' offset="0.4367" stop-opacity="0.000"/><stop stop-color='#000' offset="0.4504" stop-opacity="0.000"/><stop stop-color='#000' offset="0.4640" stop-opacity="0.000"/><stop stop-color='#000' offset="0.4777" stop-opacity="0.000"/><stop stop-color='#000' offset="0.4913" stop-opacity="0.000"/><stop stop-color='#000' offset="0.5050" stop-opacity="0.000"/><stop stop-color='#000' offset="0.5186" stop-opacity="0.000"/><stop stop-color='#000' offset="0.5323" stop-opacity="0.000"/><stop stop-color='#000' offset="0.5459" stop-opacity="0.000"/><stop stop-color='#000' offset="0.5595" stop-opacity="0.052"/><stop stop-color='#000' offset="0.5732" stop-opacity="0.122"/><stop stop-color='#000' offset="0.5868" stop-opacity="0.191"/><stop stop-color='#000' offset="0.6005" stop-opacity="0.252"/><stop stop-color='#000' offset="0.6141" stop-opacity="0.300"/><stop stop-color='#000' offset="0.6278" stop-opacity="0.330"/><stop stop-color='#000' offset="0.6414" stop-opacity="0.340"/><stop stop-color='#000' offset="0.6551" stop-opacity="0.329"/><stop stop-color='#000' offset="0.6687" stop-opacity="0.297"/><stop stop-color='#000' offset="0.6824" stop-opacity="0.248"/><stop stop-color='#000' offset="0.6960" stop-opacity="0.185"/><stop stop-color='#000' offset="0.7097" stop-opacity="0.115"/><stop stop-color='#000' offset="0.7233" stop-opacity="0.046"/><stop stop-color='#000' offset="0.7370" stop-opacity="0.000"/><stop stop-color='#000' offset="0.7506" stop-opacity="0.000"/><stop stop-color='#000' offset="0.7643" stop-opacity="0.000"/><stop stop-color='#000' offset="0.7779" stop-opacity="0.000"/><stop stop-color='#000' offset="0.7916" stop-opacity="0.000"/><stop stop-color='#000' offset="0.8052" stop-opacity="0.000"/><stop stop-color='#000' offset="0.8189" stop-opacity="0.000"/><stop stop-color='#000' offset="0.8325" stop-opacity="0.000"/><stop stop-color='#000' offset="0.8461" stop-opacity="0.000"/><stop stop-color='#000' offset="0.8598" stop-opacity="0.000"/><stop stop-color='#000' offset="0.8734" stop-opacity="0.000"/><stop stop-color='#000' offset="0.8871" stop-opacity="0.000"/><stop stop-color='#000' offset="0.9007" stop-opacity="0.000"/><stop stop-color='#000' offset="0.9144" stop-opacity="0.000"/><stop stop-color='#000' offset="0.9280" stop-opacity="0.020"/><stop stop-color='#000' offset="0.9417" stop-opacity="0.086"/><stop stop-color='#000' offset="0.9553" stop-opacity="0.157"/><stop stop-color='#000' offset="0.9690" stop-opacity="0.223"/><stop stop-color='#000' offset="0.9826" stop-opacity="0.278"/><stop stop-color='#000' offset="0.9963" stop-opacity="0.318"/></linearGradient>
+ <linearGradient id="foldLight" gradientUnits="userSpaceOnUse" x1="-100" y1="0" x2="779" y2="0"><stop stop-color='#fff' offset="0.0000" stop-opacity="0.026"/><stop stop-color='#fff' offset="0.0136" stop-opacity="0.067"/><stop stop-color='#fff' offset="0.0273" stop-opacity="0.114"/><stop stop-color='#fff' offset="0.0409" stop-opacity="0.159"/><stop stop-color='#fff' offset="0.0546" stop-opacity="0.194"/><stop stop-color='#fff' offset="0.0682" stop-opacity="0.215"/><stop stop-color='#fff' offset="0.0819" stop-opacity="0.219"/><stop stop-color='#fff' offset="0.0955" stop-opacity="0.205"/><stop stop-color='#fff' offset="0.1092" stop-opacity="0.175"/><stop stop-color='#fff' offset="0.1228" stop-opacity="0.133"/><stop stop-color='#fff' offset="0.1365" stop-opacity="0.086"/><stop stop-color='#fff' offset="0.1501" stop-opacity="0.042"/><stop stop-color='#fff' offset="0.1638" stop-opacity="0.009"/><stop stop-color='#fff' offset="0.1774" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.1911" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.2047" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.2184" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.2320" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.2457" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.2593" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.2730" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.2866" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.3002" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.3139" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.3275" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.3412" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.3548" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.3685" stop-opacity="0.011"/><stop stop-color='#fff' offset="0.3821" stop-opacity="0.045"/><stop stop-color='#fff' offset="0.3958" stop-opacity="0.090"/><stop stop-color='#fff' offset="0.4094" stop-opacity="0.137"/><stop stop-color='#fff' offset="0.4231" stop-opacity="0.178"/><stop stop-color='#fff' offset="0.4367" stop-opacity="0.207"/><stop stop-color='#fff' offset="0.4504" stop-opacity="0.220"/><stop stop-color='#fff' offset="0.4640" stop-opacity="0.214"/><stop stop-color='#fff' offset="0.4777" stop-opacity="0.192"/><stop stop-color='#fff' offset="0.4913" stop-opacity="0.155"/><stop stop-color='#fff' offset="0.5050" stop-opacity="0.110"/><stop stop-color='#fff' offset="0.5186" stop-opacity="0.063"/><stop stop-color='#fff' offset="0.5323" stop-opacity="0.023"/><stop stop-color='#fff' offset="0.5459" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.5595" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.5732" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.5868" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.6005" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.6141" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.6278" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.6414" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.6551" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.6687" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.6824" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.6960" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.7097" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.7233" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.7370" stop-opacity="0.001"/><stop stop-color='#fff' offset="0.7506" stop-opacity="0.026"/><stop stop-color='#fff' offset="0.7643" stop-opacity="0.067"/><stop stop-color='#fff' offset="0.7779" stop-opacity="0.114"/><stop stop-color='#fff' offset="0.7916" stop-opacity="0.159"/><stop stop-color='#fff' offset="0.8052" stop-opacity="0.194"/><stop stop-color='#fff' offset="0.8189" stop-opacity="0.215"/><stop stop-color='#fff' offset="0.8325" stop-opacity="0.219"/><stop stop-color='#fff' offset="0.8461" stop-opacity="0.205"/><stop stop-color='#fff' offset="0.8598" stop-opacity="0.175"/><stop stop-color='#fff' offset="0.8734" stop-opacity="0.133"/><stop stop-color='#fff' offset="0.8871" stop-opacity="0.086"/><stop stop-color='#fff' offset="0.9007" stop-opacity="0.042"/><stop stop-color='#fff' offset="0.9144" stop-opacity="0.009"/><stop stop-color='#fff' offset="0.9280" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.9417" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.9553" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.9690" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.9826" stop-opacity="0.000"/><stop stop-color='#fff' offset="0.9963" stop-opacity="0.000"/></linearGradient>
+ <linearGradient id="edgeFade" gradientUnits="userSpaceOnUse" x1="47" y1="0" x2="639" y2="0">
+   <stop offset="0" stop-color="#000" stop-opacity=".42"/><stop offset=".16" stop-color="#000" stop-opacity=".12"/>
+   <stop offset=".5" stop-color="#000" stop-opacity="0"/>
+   <stop offset=".84" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".42"/>
+ </linearGradient>
+ <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<!-- map body -->
+<path d="M72.6,187.7 C74.6,185.6 77.3,181.7 81.4,178.3 C85.4,175.0 99.0,162.3 106.0,159.6 C113.0,156.9 136.1,159.2 139.4,155.4 C142.8,151.7 133.3,133.6 134.2,128.4 C135.0,123.2 141.9,114.0 146.5,111.8 C151.0,109.5 164.2,109.6 172.0,109.7 C179.8,109.8 202.6,114.7 211.6,112.8 C220.6,110.9 238.9,97.2 246.8,94.1 C254.7,91.0 268.1,85.4 277.6,86.8 C287.1,88.2 316.0,102.8 326.0,105.5 C336.0,108.3 351.7,109.7 361.2,109.7 C370.7,109.7 396.0,107.6 405.2,105.5 C414.4,103.4 427.2,96.6 437.8,92.0 C448.3,87.4 481.3,69.9 493.2,67.0 C505.1,64.2 527.7,68.2 537.2,68.1 C546.7,68.0 564.0,67.1 572.4,66.0 C580.8,64.9 599.6,58.8 607.6,58.7 C615.6,58.6 638.8,60.3 639.3,65.0 C639.8,69.6 620.6,88.6 612.0,97.2 C603.4,105.8 575.1,126.7 568.0,136.7 C560.9,146.7 556.2,168.3 553.0,180.4 C549.9,192.5 543.7,224.5 541.6,237.6 C539.5,250.7 538.6,276.7 535.4,289.6 C532.3,302.5 524.5,333.5 515.2,344.7 C505.9,356.0 472.3,374.5 458.0,383.2 C443.7,391.9 412.3,409.0 396.4,417.5 C380.5,426.0 338.8,446.2 325.1,453.9 C311.4,461.7 292.5,475.1 282.0,482.0 C271.5,488.9 247.5,504.3 238.0,511.1 C228.5,518.0 210.7,533.1 202.8,539.2 C194.9,545.3 181.0,560.0 172.0,562.1 C163.0,564.2 138.0,559.3 128.0,556.9 C118.0,554.5 95.8,545.3 88.4,542.3 C81.0,539.3 71.2,534.4 66.4,531.9 C61.6,529.4 51.1,525.6 48.8,521.5 C46.5,517.4 46.3,503.6 47.0,497.6 C47.8,491.6 52.6,477.2 55.0,471.6 C57.3,466.0 63.7,455.2 66.4,450.8 C69.1,446.4 74.7,439.6 77.8,435.2 C81.0,430.8 88.6,420.6 92.8,414.4 C97.0,408.2 109.3,390.1 113.0,383.2 C116.7,376.3 123.2,363.1 123.6,357.2 C124.0,351.3 118.7,338.7 116.6,334.3 C114.4,330.0 110.6,322.3 106.0,320.8 C101.4,319.3 82.4,325.0 77.8,321.8 C73.3,318.7 68.7,301.5 68.2,294.8 C67.6,288.1 72.8,271.9 73.4,265.7 C74.1,259.4 75.0,247.4 73.4,242.8 C71.9,238.2 62.1,230.7 60.2,227.2 C58.3,223.7 57.1,217.4 57.6,213.7 C58.1,209.9 62.8,199.1 64.6,196.0 C66.4,192.9 70.6,189.8 72.6,187.7 Z" fill="url(#mapfill)"/>
+<path d="M72.6,187.7 C74.6,185.6 77.3,181.7 81.4,178.3 C85.4,175.0 99.0,162.3 106.0,159.6 C113.0,156.9 136.1,159.2 139.4,155.4 C142.8,151.7 133.3,133.6 134.2,128.4 C135.0,123.2 141.9,114.0 146.5,111.8 C151.0,109.5 164.2,109.6 172.0,109.7 C179.8,109.8 202.6,114.7 211.6,112.8 C220.6,110.9 238.9,97.2 246.8,94.1 C254.7,91.0 268.1,85.4 277.6,86.8 C287.1,88.2 316.0,102.8 326.0,105.5 C336.0,108.3 351.7,109.7 361.2,109.7 C370.7,109.7 396.0,107.6 405.2,105.5 C414.4,103.4 427.2,96.6 437.8,92.0 C448.3,87.4 481.3,69.9 493.2,67.0 C505.1,64.2 527.7,68.2 537.2,68.1 C546.7,68.0 564.0,67.1 572.4,66.0 C580.8,64.9 599.6,58.8 607.6,58.7 C615.6,58.6 638.8,60.3 639.3,65.0 C639.8,69.6 620.6,88.6 612.0,97.2 C603.4,105.8 575.1,126.7 568.0,136.7 C560.9,146.7 556.2,168.3 553.0,180.4 C549.9,192.5 543.7,224.5 541.6,237.6 C539.5,250.7 538.6,276.7 535.4,289.6 C532.3,302.5 524.5,333.5 515.2,344.7 C505.9,356.0 472.3,374.5 458.0,383.2 C443.7,391.9 412.3,409.0 396.4,417.5 C380.5,426.0 338.8,446.2 325.1,453.9 C311.4,461.7 292.5,475.1 282.0,482.0 C271.5,488.9 247.5,504.3 238.0,511.1 C228.5,518.0 210.7,533.1 202.8,539.2 C194.9,545.3 181.0,560.0 172.0,562.1 C163.0,564.2 138.0,559.3 128.0,556.9 C118.0,554.5 95.8,545.3 88.4,542.3 C81.0,539.3 71.2,534.4 66.4,531.9 C61.6,529.4 51.1,525.6 48.8,521.5 C46.5,517.4 46.3,503.6 47.0,497.6 C47.8,491.6 52.6,477.2 55.0,471.6 C57.3,466.0 63.7,455.2 66.4,450.8 C69.1,446.4 74.7,439.6 77.8,435.2 C81.0,430.8 88.6,420.6 92.8,414.4 C97.0,408.2 109.3,390.1 113.0,383.2 C116.7,376.3 123.2,363.1 123.6,357.2 C124.0,351.3 118.7,338.7 116.6,334.3 C114.4,330.0 110.6,322.3 106.0,320.8 C101.4,319.3 82.4,325.0 77.8,321.8 C73.3,318.7 68.7,301.5 68.2,294.8 C67.6,288.1 72.8,271.9 73.4,265.7 C74.1,259.4 75.0,247.4 73.4,242.8 C71.9,238.2 62.1,230.7 60.2,227.2 C58.3,223.7 57.1,217.4 57.6,213.7 C58.1,209.9 62.8,199.1 64.6,196.0 C66.4,192.9 70.6,189.8 72.6,187.7 Z" fill="none" stroke="#06482A" stroke-width="14" stroke-linejoin="round" clip-path="url(#mapclip)" opacity=".55"/>
+<!-- band -->
+<g clip-path="url(#mapclip)"><g transform="rotate(-7 343 328)">
+  <path d="M-100.0,259.9 L-94.0,260.5 L-88.0,261.2 L-82.0,262.1 L-76.0,263.2 L-70.0,264.4 L-64.0,265.7 L-58.0,267.2 L-52.0,268.7 L-46.0,270.3 L-40.0,272.0 L-34.0,273.7 L-28.0,275.4 L-22.0,277.1 L-16.0,278.8 L-10.0,280.4 L-4.0,281.9 L2.0,283.3 L8.0,284.7 L14.0,285.8 L20.0,286.9 L26.0,287.7 L32.0,288.4 L38.0,288.9 L44.0,289.3 L50.0,289.4 L56.0,289.3 L62.0,289.1 L68.0,288.6 L74.0,288.0 L80.0,287.2 L86.0,286.2 L92.0,285.1 L98.0,283.8 L104.0,282.4 L110.0,280.9 L116.0,279.3 L122.0,277.7 L128.0,276.0 L134.0,274.3 L140.0,272.5 L146.0,270.9 L152.0,269.2 L158.0,267.7 L164.0,266.2 L170.0,264.8 L176.0,263.5 L182.0,262.4 L188.0,261.5 L194.0,260.7 L200.0,260.1 L206.0,259.7 L212.0,259.4 L218.0,259.4 L224.0,259.6 L230.0,259.9 L236.0,260.5 L242.0,261.2 L248.0,262.1 L254.0,263.2 L260.0,264.4 L266.0,265.7 L272.0,267.2 L278.0,268.7 L284.0,270.3 L290.0,272.0 L296.0,273.7 L302.0,275.4 L308.0,277.1 L314.0,278.8 L320.0,280.4 L326.0,281.9 L332.0,283.3 L338.0,284.7 L344.0,285.8 L350.0,286.9 L356.0,287.7 L362.0,288.4 L368.0,288.9 L374.0,289.3 L380.0,289.4 L386.0,289.3 L392.0,289.1 L398.0,288.6 L404.0,288.0 L410.0,287.2 L416.0,286.2 L422.0,285.1 L428.0,283.8 L434.0,282.4 L440.0,280.9 L446.0,279.3 L452.0,277.7 L458.0,276.0 L464.0,274.3 L470.0,272.5 L476.0,270.9 L482.0,269.2 L488.0,267.7 L494.0,266.2 L500.0,264.8 L506.0,263.5 L512.0,262.4 L518.0,261.5 L524.0,260.7 L530.0,260.1 L536.0,259.7 L542.0,259.4 L548.0,259.4 L554.0,259.6 L560.0,259.9 L566.0,260.5 L572.0,261.2 L578.0,262.1 L584.0,263.2 L590.0,264.4 L596.0,265.7 L602.0,267.2 L608.0,268.7 L614.0,270.3 L620.0,272.0 L626.0,273.7 L632.0,275.4 L638.0,277.1 L644.0,278.8 L650.0,280.4 L656.0,281.9 L662.0,283.3 L668.0,284.7 L674.0,285.8 L680.0,286.9 L686.0,287.7 L692.0,288.4 L698.0,288.9 L704.0,289.3 L710.0,289.4 L716.0,289.3 L722.0,289.1 L728.0,288.6 L734.0,288.0 L740.0,287.2 L746.0,286.2 L752.0,285.1 L758.0,283.8 L764.0,282.4 L770.0,280.9 L776.0,279.3 L776.0,387.3 L770.0,388.9 L764.0,390.4 L758.0,391.8 L752.0,393.1 L746.0,394.2 L740.0,395.2 L734.0,396.0 L728.0,396.6 L722.0,397.1 L716.0,397.3 L710.0,397.4 L704.0,397.3 L698.0,396.9 L692.0,396.4 L686.0,395.7 L680.0,394.9 L674.0,393.8 L668.0,392.7 L662.0,391.3 L656.0,389.9 L650.0,388.4 L644.0,386.8 L638.0,385.1 L632.0,383.4 L626.0,381.7 L620.0,380.0 L614.0,378.3 L608.0,376.7 L602.0,375.2 L596.0,373.7 L590.0,372.4 L584.0,371.2 L578.0,370.1 L572.0,369.2 L566.0,368.5 L560.0,367.9 L554.0,367.6 L548.0,367.4 L542.0,367.4 L536.0,367.7 L530.0,368.1 L524.0,368.7 L518.0,369.5 L512.0,370.4 L506.0,371.5 L500.0,372.8 L494.0,374.2 L488.0,375.7 L482.0,377.2 L476.0,378.9 L470.0,380.5 L464.0,382.3 L458.0,384.0 L452.0,385.7 L446.0,387.3 L440.0,388.9 L434.0,390.4 L428.0,391.8 L422.0,393.1 L416.0,394.2 L410.0,395.2 L404.0,396.0 L398.0,396.6 L392.0,397.1 L386.0,397.3 L380.0,397.4 L374.0,397.3 L368.0,396.9 L362.0,396.4 L356.0,395.7 L350.0,394.9 L344.0,393.8 L338.0,392.7 L332.0,391.3 L326.0,389.9 L320.0,388.4 L314.0,386.8 L308.0,385.1 L302.0,383.4 L296.0,381.7 L290.0,380.0 L284.0,378.3 L278.0,376.7 L272.0,375.2 L266.0,373.7 L260.0,372.4 L254.0,371.2 L248.0,370.1 L242.0,369.2 L236.0,368.5 L230.0,367.9 L224.0,367.6 L218.0,367.4 L212.0,367.4 L206.0,367.7 L200.0,368.1 L194.0,368.7 L188.0,369.5 L182.0,370.4 L176.0,371.5 L170.0,372.8 L164.0,374.2 L158.0,375.7 L152.0,377.2 L146.0,378.9 L140.0,380.5 L134.0,382.3 L128.0,384.0 L122.0,385.7 L116.0,387.3 L110.0,388.9 L104.0,390.4 L98.0,391.8 L92.0,393.1 L86.0,394.2 L80.0,395.2 L74.0,396.0 L68.0,396.6 L62.0,397.1 L56.0,397.3 L50.0,397.4 L44.0,397.3 L38.0,396.9 L32.0,396.4 L26.0,395.7 L20.0,394.9 L14.0,393.8 L8.0,392.7 L2.0,391.3 L-4.0,389.9 L-10.0,388.4 L-16.0,386.8 L-22.0,385.1 L-28.0,383.4 L-34.0,381.7 L-40.0,380.0 L-46.0,378.3 L-52.0,376.7 L-58.0,375.2 L-64.0,373.7 L-70.0,372.4 L-76.0,371.2 L-82.0,370.1 L-88.0,369.2 L-94.0,368.5 L-100.0,367.9 Z" fill="#000" opacity=".45" filter="url(#sh)" transform="translate(0,12)"/>
+  <path d="M-100.0,259.9 L-94.0,260.5 L-88.0,261.2 L-82.0,262.1 L-76.0,263.2 L-70.0,264.4 L-64.0,265.7 L-58.0,267.2 L-52.0,268.7 L-46.0,270.3 L-40.0,272.0 L-34.0,273.7 L-28.0,275.4 L-22.0,277.1 L-16.0,278.8 L-10.0,280.4 L-4.0,281.9 L2.0,283.3 L8.0,284.7 L14.0,285.8 L20.0,286.9 L26.0,287.7 L32.0,288.4 L38.0,288.9 L44.0,289.3 L50.0,289.4 L56.0,289.3 L62.0,289.1 L68.0,288.6 L74.0,288.0 L80.0,287.2 L86.0,286.2 L92.0,285.1 L98.0,283.8 L104.0,282.4 L110.0,280.9 L116.0,279.3 L122.0,277.7 L128.0,276.0 L134.0,274.3 L140.0,272.5 L146.0,270.9 L152.0,269.2 L158.0,267.7 L164.0,266.2 L170.0,264.8 L176.0,263.5 L182.0,262.4 L188.0,261.5 L194.0,260.7 L200.0,260.1 L206.0,259.7 L212.0,259.4 L218.0,259.4 L224.0,259.6 L230.0,259.9 L236.0,260.5 L242.0,261.2 L248.0,262.1 L254.0,263.2 L260.0,264.4 L266.0,265.7 L272.0,267.2 L278.0,268.7 L284.0,270.3 L290.0,272.0 L296.0,273.7 L302.0,275.4 L308.0,277.1 L314.0,278.8 L320.0,280.4 L326.0,281.9 L332.0,283.3 L338.0,284.7 L344.0,285.8 L350.0,286.9 L356.0,287.7 L362.0,288.4 L368.0,288.9 L374.0,289.3 L380.0,289.4 L386.0,289.3 L392.0,289.1 L398.0,288.6 L404.0,288.0 L410.0,287.2 L416.0,286.2 L422.0,285.1 L428.0,283.8 L434.0,282.4 L440.0,280.9 L446.0,279.3 L452.0,277.7 L458.0,276.0 L464.0,274.3 L470.0,272.5 L476.0,270.9 L482.0,269.2 L488.0,267.7 L494.0,266.2 L500.0,264.8 L506.0,263.5 L512.0,262.4 L518.0,261.5 L524.0,260.7 L530.0,260.1 L536.0,259.7 L542.0,259.4 L548.0,259.4 L554.0,259.6 L560.0,259.9 L566.0,260.5 L572.0,261.2 L578.0,262.1 L584.0,263.2 L590.0,264.4 L596.0,265.7 L602.0,267.2 L608.0,268.7 L614.0,270.3 L620.0,272.0 L626.0,273.7 L632.0,275.4 L638.0,277.1 L644.0,278.8 L650.0,280.4 L656.0,281.9 L662.0,283.3 L668.0,284.7 L674.0,285.8 L680.0,286.9 L686.0,287.7 L692.0,288.4 L698.0,288.9 L704.0,289.3 L710.0,289.4 L716.0,289.3 L722.0,289.1 L728.0,288.6 L734.0,288.0 L740.0,287.2 L746.0,286.2 L752.0,285.1 L758.0,283.8 L764.0,282.4 L770.0,280.9 L776.0,279.3 L776.0,315.3 L770.0,316.9 L764.0,318.4 L758.0,319.8 L752.0,321.1 L746.0,322.2 L740.0,323.2 L734.0,324.0 L728.0,324.6 L722.0,325.1 L716.0,325.3 L710.0,325.4 L704.0,325.3 L698.0,324.9 L692.0,324.4 L686.0,323.7 L680.0,322.9 L674.0,321.8 L668.0,320.7 L662.0,319.3 L656.0,317.9 L650.0,316.4 L644.0,314.8 L638.0,313.1 L632.0,311.4 L626.0,309.7 L620.0,308.0 L614.0,306.3 L608.0,304.7 L602.0,303.2 L596.0,301.7 L590.0,300.4 L584.0,299.2 L578.0,298.1 L572.0,297.2 L566.0,296.5 L560.0,295.9 L554.0,295.6 L548.0,295.4 L542.0,295.4 L536.0,295.7 L530.0,296.1 L524.0,296.7 L518.0,297.5 L512.0,298.4 L506.0,299.5 L500.0,300.8 L494.0,302.2 L488.0,303.7 L482.0,305.2 L476.0,306.9 L470.0,308.5 L464.0,310.3 L458.0,312.0 L452.0,313.7 L446.0,315.3 L440.0,316.9 L434.0,318.4 L428.0,319.8 L422.0,321.1 L416.0,322.2 L410.0,323.2 L404.0,324.0 L398.0,324.6 L392.0,325.1 L386.0,325.3 L380.0,325.4 L374.0,325.3 L368.0,324.9 L362.0,324.4 L356.0,323.7 L350.0,322.9 L344.0,321.8 L338.0,320.7 L332.0,319.3 L326.0,317.9 L320.0,316.4 L314.0,314.8 L308.0,313.1 L302.0,311.4 L296.0,309.7 L290.0,308.0 L284.0,306.3 L278.0,304.7 L272.0,303.2 L266.0,301.7 L260.0,300.4 L254.0,299.2 L248.0,298.1 L242.0,297.2 L236.0,296.5 L230.0,295.9 L224.0,295.6 L218.0,295.4 L212.0,295.4 L206.0,295.7 L200.0,296.1 L194.0,296.7 L188.0,297.5 L182.0,298.4 L176.0,299.5 L170.0,300.8 L164.0,302.2 L158.0,303.7 L152.0,305.2 L146.0,306.9 L140.0,308.5 L134.0,310.3 L128.0,312.0 L122.0,313.7 L116.0,315.3 L110.0,316.9 L104.0,318.4 L98.0,319.8 L92.0,321.1 L86.0,322.2 L80.0,323.2 L74.0,324.0 L68.0,324.6 L62.0,325.1 L56.0,325.3 L50.0,325.4 L44.0,325.3 L38.0,324.9 L32.0,324.4 L26.0,323.7 L20.0,322.9 L14.0,321.8 L8.0,320.7 L2.0,319.3 L-4.0,317.9 L-10.0,316.4 L-16.0,314.8 L-22.0,313.1 L-28.0,311.4 L-34.0,309.7 L-40.0,308.0 L-46.0,306.3 L-52.0,304.7 L-58.0,303.2 L-64.0,301.7 L-70.0,300.4 L-76.0,299.2 L-82.0,298.1 L-88.0,297.2 L-94.0,296.5 L-100.0,295.9 Z" fill="#0F8A4B"/>
+  <path d="M-100.0,295.9 L-94.0,296.5 L-88.0,297.2 L-82.0,298.1 L-76.0,299.2 L-70.0,300.4 L-64.0,301.7 L-58.0,303.2 L-52.0,304.7 L-46.0,306.3 L-40.0,308.0 L-34.0,309.7 L-28.0,311.4 L-22.0,313.1 L-16.0,314.8 L-10.0,316.4 L-4.0,317.9 L2.0,319.3 L8.0,320.7 L14.0,321.8 L20.0,322.9 L26.0,323.7 L32.0,324.4 L38.0,324.9 L44.0,325.3 L50.0,325.4 L56.0,325.3 L62.0,325.1 L68.0,324.6 L74.0,324.0 L80.0,323.2 L86.0,322.2 L92.0,321.1 L98.0,319.8 L104.0,318.4 L110.0,316.9 L116.0,315.3 L122.0,313.7 L128.0,312.0 L134.0,310.3 L140.0,308.5 L146.0,306.9 L152.0,305.2 L158.0,303.7 L164.0,302.2 L170.0,300.8 L176.0,299.5 L182.0,298.4 L188.0,297.5 L194.0,296.7 L200.0,296.1 L206.0,295.7 L212.0,295.4 L218.0,295.4 L224.0,295.6 L230.0,295.9 L236.0,296.5 L242.0,297.2 L248.0,298.1 L254.0,299.2 L260.0,300.4 L266.0,301.7 L272.0,303.2 L278.0,304.7 L284.0,306.3 L290.0,308.0 L296.0,309.7 L302.0,311.4 L308.0,313.1 L314.0,314.8 L320.0,316.4 L326.0,317.9 L332.0,319.3 L338.0,320.7 L344.0,321.8 L350.0,322.9 L356.0,323.7 L362.0,324.4 L368.0,324.9 L374.0,325.3 L380.0,325.4 L386.0,325.3 L392.0,325.1 L398.0,324.6 L404.0,324.0 L410.0,323.2 L416.0,322.2 L422.0,321.1 L428.0,319.8 L434.0,318.4 L440.0,316.9 L446.0,315.3 L452.0,313.7 L458.0,312.0 L464.0,310.3 L470.0,308.5 L476.0,306.9 L482.0,305.2 L488.0,303.7 L494.0,302.2 L500.0,300.8 L506.0,299.5 L512.0,298.4 L518.0,297.5 L524.0,296.7 L530.0,296.1 L536.0,295.7 L542.0,295.4 L548.0,295.4 L554.0,295.6 L560.0,295.9 L566.0,296.5 L572.0,297.2 L578.0,298.1 L584.0,299.2 L590.0,300.4 L596.0,301.7 L602.0,303.2 L608.0,304.7 L614.0,306.3 L620.0,308.0 L626.0,309.7 L632.0,311.4 L638.0,313.1 L644.0,314.8 L650.0,316.4 L656.0,317.9 L662.0,319.3 L668.0,320.7 L674.0,321.8 L680.0,322.9 L686.0,323.7 L692.0,324.4 L698.0,324.9 L704.0,325.3 L710.0,325.4 L716.0,325.3 L722.0,325.1 L728.0,324.6 L734.0,324.0 L740.0,323.2 L746.0,322.2 L752.0,321.1 L758.0,319.8 L764.0,318.4 L770.0,316.9 L776.0,315.3 L776.0,351.3 L770.0,352.9 L764.0,354.4 L758.0,355.8 L752.0,357.1 L746.0,358.2 L740.0,359.2 L734.0,360.0 L728.0,360.6 L722.0,361.1 L716.0,361.3 L710.0,361.4 L704.0,361.3 L698.0,360.9 L692.0,360.4 L686.0,359.7 L680.0,358.9 L674.0,357.8 L668.0,356.7 L662.0,355.3 L656.0,353.9 L650.0,352.4 L644.0,350.8 L638.0,349.1 L632.0,347.4 L626.0,345.7 L620.0,344.0 L614.0,342.3 L608.0,340.7 L602.0,339.2 L596.0,337.7 L590.0,336.4 L584.0,335.2 L578.0,334.1 L572.0,333.2 L566.0,332.5 L560.0,331.9 L554.0,331.6 L548.0,331.4 L542.0,331.4 L536.0,331.7 L530.0,332.1 L524.0,332.7 L518.0,333.5 L512.0,334.4 L506.0,335.5 L500.0,336.8 L494.0,338.2 L488.0,339.7 L482.0,341.2 L476.0,342.9 L470.0,344.5 L464.0,346.3 L458.0,348.0 L452.0,349.7 L446.0,351.3 L440.0,352.9 L434.0,354.4 L428.0,355.8 L422.0,357.1 L416.0,358.2 L410.0,359.2 L404.0,360.0 L398.0,360.6 L392.0,361.1 L386.0,361.3 L380.0,361.4 L374.0,361.3 L368.0,360.9 L362.0,360.4 L356.0,359.7 L350.0,358.9 L344.0,357.8 L338.0,356.7 L332.0,355.3 L326.0,353.9 L320.0,352.4 L314.0,350.8 L308.0,349.1 L302.0,347.4 L296.0,345.7 L290.0,344.0 L284.0,342.3 L278.0,340.7 L272.0,339.2 L266.0,337.7 L260.0,336.4 L254.0,335.2 L248.0,334.1 L242.0,333.2 L236.0,332.5 L230.0,331.9 L224.0,331.6 L218.0,331.4 L212.0,331.4 L206.0,331.7 L200.0,332.1 L194.0,332.7 L188.0,333.5 L182.0,334.4 L176.0,335.5 L170.0,336.8 L164.0,338.2 L158.0,339.7 L152.0,341.2 L146.0,342.9 L140.0,344.5 L134.0,346.3 L128.0,348.0 L122.0,349.7 L116.0,351.3 L110.0,352.9 L104.0,354.4 L98.0,355.8 L92.0,357.1 L86.0,358.2 L80.0,359.2 L74.0,360.0 L68.0,360.6 L62.0,361.1 L56.0,361.3 L50.0,361.4 L44.0,361.3 L38.0,360.9 L32.0,360.4 L26.0,359.7 L20.0,358.9 L14.0,357.8 L8.0,356.7 L2.0,355.3 L-4.0,353.9 L-10.0,352.4 L-16.0,350.8 L-22.0,349.1 L-28.0,347.4 L-34.0,345.7 L-40.0,344.0 L-46.0,342.3 L-52.0,340.7 L-58.0,339.2 L-64.0,337.7 L-70.0,336.4 L-76.0,335.2 L-82.0,334.1 L-88.0,333.2 L-94.0,332.5 L-100.0,331.9 Z" fill="#FFFFFF"/>
+  <path d="M-100.0,331.9 L-94.0,332.5 L-88.0,333.2 L-82.0,334.1 L-76.0,335.2 L-70.0,336.4 L-64.0,337.7 L-58.0,339.2 L-52.0,340.7 L-46.0,342.3 L-40.0,344.0 L-34.0,345.7 L-28.0,347.4 L-22.0,349.1 L-16.0,350.8 L-10.0,352.4 L-4.0,353.9 L2.0,355.3 L8.0,356.7 L14.0,357.8 L20.0,358.9 L26.0,359.7 L32.0,360.4 L38.0,360.9 L44.0,361.3 L50.0,361.4 L56.0,361.3 L62.0,361.1 L68.0,360.6 L74.0,360.0 L80.0,359.2 L86.0,358.2 L92.0,357.1 L98.0,355.8 L104.0,354.4 L110.0,352.9 L116.0,351.3 L122.0,349.7 L128.0,348.0 L134.0,346.3 L140.0,344.5 L146.0,342.9 L152.0,341.2 L158.0,339.7 L164.0,338.2 L170.0,336.8 L176.0,335.5 L182.0,334.4 L188.0,333.5 L194.0,332.7 L200.0,332.1 L206.0,331.7 L212.0,331.4 L218.0,331.4 L224.0,331.6 L230.0,331.9 L236.0,332.5 L242.0,333.2 L248.0,334.1 L254.0,335.2 L260.0,336.4 L266.0,337.7 L272.0,339.2 L278.0,340.7 L284.0,342.3 L290.0,344.0 L296.0,345.7 L302.0,347.4 L308.0,349.1 L314.0,350.8 L320.0,352.4 L326.0,353.9 L332.0,355.3 L338.0,356.7 L344.0,357.8 L350.0,358.9 L356.0,359.7 L362.0,360.4 L368.0,360.9 L374.0,361.3 L380.0,361.4 L386.0,361.3 L392.0,361.1 L398.0,360.6 L404.0,360.0 L410.0,359.2 L416.0,358.2 L422.0,357.1 L428.0,355.8 L434.0,354.4 L440.0,352.9 L446.0,351.3 L452.0,349.7 L458.0,348.0 L464.0,346.3 L470.0,344.5 L476.0,342.9 L482.0,341.2 L488.0,339.7 L494.0,338.2 L500.0,336.8 L506.0,335.5 L512.0,334.4 L518.0,333.5 L524.0,332.7 L530.0,332.1 L536.0,331.7 L542.0,331.4 L548.0,331.4 L554.0,331.6 L560.0,331.9 L566.0,332.5 L572.0,333.2 L578.0,334.1 L584.0,335.2 L590.0,336.4 L596.0,337.7 L602.0,339.2 L608.0,340.7 L614.0,342.3 L620.0,344.0 L626.0,345.7 L632.0,347.4 L638.0,349.1 L644.0,350.8 L650.0,352.4 L656.0,353.9 L662.0,355.3 L668.0,356.7 L674.0,357.8 L680.0,358.9 L686.0,359.7 L692.0,360.4 L698.0,360.9 L704.0,361.3 L710.0,361.4 L716.0,361.3 L722.0,361.1 L728.0,360.6 L734.0,360.0 L740.0,359.2 L746.0,358.2 L752.0,357.1 L758.0,355.8 L764.0,354.4 L770.0,352.9 L776.0,351.3 L776.0,387.3 L770.0,388.9 L764.0,390.4 L758.0,391.8 L752.0,393.1 L746.0,394.2 L740.0,395.2 L734.0,396.0 L728.0,396.6 L722.0,397.1 L716.0,397.3 L710.0,397.4 L704.0,397.3 L698.0,396.9 L692.0,396.4 L686.0,395.7 L680.0,394.9 L674.0,393.8 L668.0,392.7 L662.0,391.3 L656.0,389.9 L650.0,388.4 L644.0,386.8 L638.0,385.1 L632.0,383.4 L626.0,381.7 L620.0,380.0 L614.0,378.3 L608.0,376.7 L602.0,375.2 L596.0,373.7 L590.0,372.4 L584.0,371.2 L578.0,370.1 L572.0,369.2 L566.0,368.5 L560.0,367.9 L554.0,367.6 L548.0,367.4 L542.0,367.4 L536.0,367.7 L530.0,368.1 L524.0,368.7 L518.0,369.5 L512.0,370.4 L506.0,371.5 L500.0,372.8 L494.0,374.2 L488.0,375.7 L482.0,377.2 L476.0,378.9 L470.0,380.5 L464.0,382.3 L458.0,384.0 L452.0,385.7 L446.0,387.3 L440.0,388.9 L434.0,390.4 L428.0,391.8 L422.0,393.1 L416.0,394.2 L410.0,395.2 L404.0,396.0 L398.0,396.6 L392.0,397.1 L386.0,397.3 L380.0,397.4 L374.0,397.3 L368.0,396.9 L362.0,396.4 L356.0,395.7 L350.0,394.9 L344.0,393.8 L338.0,392.7 L332.0,391.3 L326.0,389.9 L320.0,388.4 L314.0,386.8 L308.0,385.1 L302.0,383.4 L296.0,381.7 L290.0,380.0 L284.0,378.3 L278.0,376.7 L272.0,375.2 L266.0,373.7 L260.0,372.4 L254.0,371.2 L248.0,370.1 L242.0,369.2 L236.0,368.5 L230.0,367.9 L224.0,367.6 L218.0,367.4 L212.0,367.4 L206.0,367.7 L200.0,368.1 L194.0,368.7 L188.0,369.5 L182.0,370.4 L176.0,371.5 L170.0,372.8 L164.0,374.2 L158.0,375.7 L152.0,377.2 L146.0,378.9 L140.0,380.5 L134.0,382.3 L128.0,384.0 L122.0,385.7 L116.0,387.3 L110.0,388.9 L104.0,390.4 L98.0,391.8 L92.0,393.1 L86.0,394.2 L80.0,395.2 L74.0,396.0 L68.0,396.6 L62.0,397.1 L56.0,397.3 L50.0,397.4 L44.0,397.3 L38.0,396.9 L32.0,396.4 L26.0,395.7 L20.0,394.9 L14.0,393.8 L8.0,392.7 L2.0,391.3 L-4.0,389.9 L-10.0,388.4 L-16.0,386.8 L-22.0,385.1 L-28.0,383.4 L-34.0,381.7 L-40.0,380.0 L-46.0,378.3 L-52.0,376.7 L-58.0,375.2 L-64.0,373.7 L-70.0,372.4 L-76.0,371.2 L-82.0,370.1 L-88.0,369.2 L-94.0,368.5 L-100.0,367.9 Z" fill="#000000"/>
+  <path d="M258.0,302.7 L259.3,313.5 L270.0,315.5 L260.2,320.2 L261.5,331.0 L254.1,323.0 L244.2,327.6 L249.5,318.1 L242.0,310.1 L252.7,312.2 Z" fill="#C8102E"/><path d="M345.9,324.9 L347.3,335.7 L358.0,337.8 L348.2,342.4 L349.6,353.2 L342.1,345.3 L332.2,350.0 L337.5,340.4 L330.0,332.5 L340.7,334.5 Z" fill="#C8102E"/><path d="M427.8,322.5 L433.4,331.8 L444.0,329.3 L436.9,337.5 L442.5,346.9 L432.5,342.6 L425.3,350.9 L426.3,340.0 L416.2,335.8 L426.8,333.3 Z" fill="#C8102E"/>
+  <path d="M-100.0,259.9 L-94.0,260.5 L-88.0,261.2 L-82.0,262.1 L-76.0,263.2 L-70.0,264.4 L-64.0,265.7 L-58.0,267.2 L-52.0,268.7 L-46.0,270.3 L-40.0,272.0 L-34.0,273.7 L-28.0,275.4 L-22.0,277.1 L-16.0,278.8 L-10.0,280.4 L-4.0,281.9 L2.0,283.3 L8.0,284.7 L14.0,285.8 L20.0,286.9 L26.0,287.7 L32.0,288.4 L38.0,288.9 L44.0,289.3 L50.0,289.4 L56.0,289.3 L62.0,289.1 L68.0,288.6 L74.0,288.0 L80.0,287.2 L86.0,286.2 L92.0,285.1 L98.0,283.8 L104.0,282.4 L110.0,280.9 L116.0,279.3 L122.0,277.7 L128.0,276.0 L134.0,274.3 L140.0,272.5 L146.0,270.9 L152.0,269.2 L158.0,267.7 L164.0,266.2 L170.0,264.8 L176.0,263.5 L182.0,262.4 L188.0,261.5 L194.0,260.7 L200.0,260.1 L206.0,259.7 L212.0,259.4 L218.0,259.4 L224.0,259.6 L230.0,259.9 L236.0,260.5 L242.0,261.2 L248.0,262.1 L254.0,263.2 L260.0,264.4 L266.0,265.7 L272.0,267.2 L278.0,268.7 L284.0,270.3 L290.0,272.0 L296.0,273.7 L302.0,275.4 L308.0,277.1 L314.0,278.8 L320.0,280.4 L326.0,281.9 L332.0,283.3 L338.0,284.7 L344.0,285.8 L350.0,286.9 L356.0,287.7 L362.0,288.4 L368.0,288.9 L374.0,289.3 L380.0,289.4 L386.0,289.3 L392.0,289.1 L398.0,288.6 L404.0,288.0 L410.0,287.2 L416.0,286.2 L422.0,285.1 L428.0,283.8 L434.0,282.4 L440.0,280.9 L446.0,279.3 L452.0,277.7 L458.0,276.0 L464.0,274.3 L470.0,272.5 L476.0,270.9 L482.0,269.2 L488.0,267.7 L494.0,266.2 L500.0,264.8 L506.0,263.5 L512.0,262.4 L518.0,261.5 L524.0,260.7 L530.0,260.1 L536.0,259.7 L542.0,259.4 L548.0,259.4 L554.0,259.6 L560.0,259.9 L566.0,260.5 L572.0,261.2 L578.0,262.1 L584.0,263.2 L590.0,264.4 L596.0,265.7 L602.0,267.2 L608.0,268.7 L614.0,270.3 L620.0,272.0 L626.0,273.7 L632.0,275.4 L638.0,277.1 L644.0,278.8 L650.0,280.4 L656.0,281.9 L662.0,283.3 L668.0,284.7 L674.0,285.8 L680.0,286.9 L686.0,287.7 L692.0,288.4 L698.0,288.9 L704.0,289.3 L710.0,289.4 L716.0,289.3 L722.0,289.1 L728.0,288.6 L734.0,288.0 L740.0,287.2 L746.0,286.2 L752.0,285.1 L758.0,283.8 L764.0,282.4 L770.0,280.9 L776.0,279.3 L776.0,387.3 L770.0,388.9 L764.0,390.4 L758.0,391.8 L752.0,393.1 L746.0,394.2 L740.0,395.2 L734.0,396.0 L728.0,396.6 L722.0,397.1 L716.0,397.3 L710.0,397.4 L704.0,397.3 L698.0,396.9 L692.0,396.4 L686.0,395.7 L680.0,394.9 L674.0,393.8 L668.0,392.7 L662.0,391.3 L656.0,389.9 L650.0,388.4 L644.0,386.8 L638.0,385.1 L632.0,383.4 L626.0,381.7 L620.0,380.0 L614.0,378.3 L608.0,376.7 L602.0,375.2 L596.0,373.7 L590.0,372.4 L584.0,371.2 L578.0,370.1 L572.0,369.2 L566.0,368.5 L560.0,367.9 L554.0,367.6 L548.0,367.4 L542.0,367.4 L536.0,367.7 L530.0,368.1 L524.0,368.7 L518.0,369.5 L512.0,370.4 L506.0,371.5 L500.0,372.8 L494.0,374.2 L488.0,375.7 L482.0,377.2 L476.0,378.9 L470.0,380.5 L464.0,382.3 L458.0,384.0 L452.0,385.7 L446.0,387.3 L440.0,388.9 L434.0,390.4 L428.0,391.8 L422.0,393.1 L416.0,394.2 L410.0,395.2 L404.0,396.0 L398.0,396.6 L392.0,397.1 L386.0,397.3 L380.0,397.4 L374.0,397.3 L368.0,396.9 L362.0,396.4 L356.0,395.7 L350.0,394.9 L344.0,393.8 L338.0,392.7 L332.0,391.3 L326.0,389.9 L320.0,388.4 L314.0,386.8 L308.0,385.1 L302.0,383.4 L296.0,381.7 L290.0,380.0 L284.0,378.3 L278.0,376.7 L272.0,375.2 L266.0,373.7 L260.0,372.4 L254.0,371.2 L248.0,370.1 L242.0,369.2 L236.0,368.5 L230.0,367.9 L224.0,367.6 L218.0,367.4 L212.0,367.4 L206.0,367.7 L200.0,368.1 L194.0,368.7 L188.0,369.5 L182.0,370.4 L176.0,371.5 L170.0,372.8 L164.0,374.2 L158.0,375.7 L152.0,377.2 L146.0,378.9 L140.0,380.5 L134.0,382.3 L128.0,384.0 L122.0,385.7 L116.0,387.3 L110.0,388.9 L104.0,390.4 L98.0,391.8 L92.0,393.1 L86.0,394.2 L80.0,395.2 L74.0,396.0 L68.0,396.6 L62.0,397.1 L56.0,397.3 L50.0,397.4 L44.0,397.3 L38.0,396.9 L32.0,396.4 L26.0,395.7 L20.0,394.9 L14.0,393.8 L8.0,392.7 L2.0,391.3 L-4.0,389.9 L-10.0,388.4 L-16.0,386.8 L-22.0,385.1 L-28.0,383.4 L-34.0,381.7 L-40.0,380.0 L-46.0,378.3 L-52.0,376.7 L-58.0,375.2 L-64.0,373.7 L-70.0,372.4 L-76.0,371.2 L-82.0,370.1 L-88.0,369.2 L-94.0,368.5 L-100.0,367.9 Z" fill="url(#foldDark)"/>
+  <path d="M-100.0,259.9 L-94.0,260.5 L-88.0,261.2 L-82.0,262.1 L-76.0,263.2 L-70.0,264.4 L-64.0,265.7 L-58.0,267.2 L-52.0,268.7 L-46.0,270.3 L-40.0,272.0 L-34.0,273.7 L-28.0,275.4 L-22.0,277.1 L-16.0,278.8 L-10.0,280.4 L-4.0,281.9 L2.0,283.3 L8.0,284.7 L14.0,285.8 L20.0,286.9 L26.0,287.7 L32.0,288.4 L38.0,288.9 L44.0,289.3 L50.0,289.4 L56.0,289.3 L62.0,289.1 L68.0,288.6 L74.0,288.0 L80.0,287.2 L86.0,286.2 L92.0,285.1 L98.0,283.8 L104.0,282.4 L110.0,280.9 L116.0,279.3 L122.0,277.7 L128.0,276.0 L134.0,274.3 L140.0,272.5 L146.0,270.9 L152.0,269.2 L158.0,267.7 L164.0,266.2 L170.0,264.8 L176.0,263.5 L182.0,262.4 L188.0,261.5 L194.0,260.7 L200.0,260.1 L206.0,259.7 L212.0,259.4 L218.0,259.4 L224.0,259.6 L230.0,259.9 L236.0,260.5 L242.0,261.2 L248.0,262.1 L254.0,263.2 L260.0,264.4 L266.0,265.7 L272.0,267.2 L278.0,268.7 L284.0,270.3 L290.0,272.0 L296.0,273.7 L302.0,275.4 L308.0,277.1 L314.0,278.8 L320.0,280.4 L326.0,281.9 L332.0,283.3 L338.0,284.7 L344.0,285.8 L350.0,286.9 L356.0,287.7 L362.0,288.4 L368.0,288.9 L374.0,289.3 L380.0,289.4 L386.0,289.3 L392.0,289.1 L398.0,288.6 L404.0,288.0 L410.0,287.2 L416.0,286.2 L422.0,285.1 L428.0,283.8 L434.0,282.4 L440.0,280.9 L446.0,279.3 L452.0,277.7 L458.0,276.0 L464.0,274.3 L470.0,272.5 L476.0,270.9 L482.0,269.2 L488.0,267.7 L494.0,266.2 L500.0,264.8 L506.0,263.5 L512.0,262.4 L518.0,261.5 L524.0,260.7 L530.0,260.1 L536.0,259.7 L542.0,259.4 L548.0,259.4 L554.0,259.6 L560.0,259.9 L566.0,260.5 L572.0,261.2 L578.0,262.1 L584.0,263.2 L590.0,264.4 L596.0,265.7 L602.0,267.2 L608.0,268.7 L614.0,270.3 L620.0,272.0 L626.0,273.7 L632.0,275.4 L638.0,277.1 L644.0,278.8 L650.0,280.4 L656.0,281.9 L662.0,283.3 L668.0,284.7 L674.0,285.8 L680.0,286.9 L686.0,287.7 L692.0,288.4 L698.0,288.9 L704.0,289.3 L710.0,289.4 L716.0,289.3 L722.0,289.1 L728.0,288.6 L734.0,288.0 L740.0,287.2 L746.0,286.2 L752.0,285.1 L758.0,283.8 L764.0,282.4 L770.0,280.9 L776.0,279.3 L776.0,387.3 L770.0,388.9 L764.0,390.4 L758.0,391.8 L752.0,393.1 L746.0,394.2 L740.0,395.2 L734.0,396.0 L728.0,396.6 L722.0,397.1 L716.0,397.3 L710.0,397.4 L704.0,397.3 L698.0,396.9 L692.0,396.4 L686.0,395.7 L680.0,394.9 L674.0,393.8 L668.0,392.7 L662.0,391.3 L656.0,389.9 L650.0,388.4 L644.0,386.8 L638.0,385.1 L632.0,383.4 L626.0,381.7 L620.0,380.0 L614.0,378.3 L608.0,376.7 L602.0,375.2 L596.0,373.7 L590.0,372.4 L584.0,371.2 L578.0,370.1 L572.0,369.2 L566.0,368.5 L560.0,367.9 L554.0,367.6 L548.0,367.4 L542.0,367.4 L536.0,367.7 L530.0,368.1 L524.0,368.7 L518.0,369.5 L512.0,370.4 L506.0,371.5 L500.0,372.8 L494.0,374.2 L488.0,375.7 L482.0,377.2 L476.0,378.9 L470.0,380.5 L464.0,382.3 L458.0,384.0 L452.0,385.7 L446.0,387.3 L440.0,388.9 L434.0,390.4 L428.0,391.8 L422.0,393.1 L416.0,394.2 L410.0,395.2 L404.0,396.0 L398.0,396.6 L392.0,397.1 L386.0,397.3 L380.0,397.4 L374.0,397.3 L368.0,396.9 L362.0,396.4 L356.0,395.7 L350.0,394.9 L344.0,393.8 L338.0,392.7 L332.0,391.3 L326.0,389.9 L320.0,388.4 L314.0,386.8 L308.0,385.1 L302.0,383.4 L296.0,381.7 L290.0,380.0 L284.0,378.3 L278.0,376.7 L272.0,375.2 L266.0,373.7 L260.0,372.4 L254.0,371.2 L248.0,370.1 L242.0,369.2 L236.0,368.5 L230.0,367.9 L224.0,367.6 L218.0,367.4 L212.0,367.4 L206.0,367.7 L200.0,368.1 L194.0,368.7 L188.0,369.5 L182.0,370.4 L176.0,371.5 L170.0,372.8 L164.0,374.2 L158.0,375.7 L152.0,377.2 L146.0,378.9 L140.0,380.5 L134.0,382.3 L128.0,384.0 L122.0,385.7 L116.0,387.3 L110.0,388.9 L104.0,390.4 L98.0,391.8 L92.0,393.1 L86.0,394.2 L80.0,395.2 L74.0,396.0 L68.0,396.6 L62.0,397.1 L56.0,397.3 L50.0,397.4 L44.0,397.3 L38.0,396.9 L32.0,396.4 L26.0,395.7 L20.0,394.9 L14.0,393.8 L8.0,392.7 L2.0,391.3 L-4.0,389.9 L-10.0,388.4 L-16.0,386.8 L-22.0,385.1 L-28.0,383.4 L-34.0,381.7 L-40.0,380.0 L-46.0,378.3 L-52.0,376.7 L-58.0,375.2 L-64.0,373.7 L-70.0,372.4 L-76.0,371.2 L-82.0,370.1 L-88.0,369.2 L-94.0,368.5 L-100.0,367.9 Z" fill="url(#foldLight)"/>
+  <path d="M-100.0,259.9 L-94.0,260.5 L-88.0,261.2 L-82.0,262.1 L-76.0,263.2 L-70.0,264.4 L-64.0,265.7 L-58.0,267.2 L-52.0,268.7 L-46.0,270.3 L-40.0,272.0 L-34.0,273.7 L-28.0,275.4 L-22.0,277.1 L-16.0,278.8 L-10.0,280.4 L-4.0,281.9 L2.0,283.3 L8.0,284.7 L14.0,285.8 L20.0,286.9 L26.0,287.7 L32.0,288.4 L38.0,288.9 L44.0,289.3 L50.0,289.4 L56.0,289.3 L62.0,289.1 L68.0,288.6 L74.0,288.0 L80.0,287.2 L86.0,286.2 L92.0,285.1 L98.0,283.8 L104.0,282.4 L110.0,280.9 L116.0,279.3 L122.0,277.7 L128.0,276.0 L134.0,274.3 L140.0,272.5 L146.0,270.9 L152.0,269.2 L158.0,267.7 L164.0,266.2 L170.0,264.8 L176.0,263.5 L182.0,262.4 L188.0,261.5 L194.0,260.7 L200.0,260.1 L206.0,259.7 L212.0,259.4 L218.0,259.4 L224.0,259.6 L230.0,259.9 L236.0,260.5 L242.0,261.2 L248.0,262.1 L254.0,263.2 L260.0,264.4 L266.0,265.7 L272.0,267.2 L278.0,268.7 L284.0,270.3 L290.0,272.0 L296.0,273.7 L302.0,275.4 L308.0,277.1 L314.0,278.8 L320.0,280.4 L326.0,281.9 L332.0,283.3 L338.0,284.7 L344.0,285.8 L350.0,286.9 L356.0,287.7 L362.0,288.4 L368.0,288.9 L374.0,289.3 L380.0,289.4 L386.0,289.3 L392.0,289.1 L398.0,288.6 L404.0,288.0 L410.0,287.2 L416.0,286.2 L422.0,285.1 L428.0,283.8 L434.0,282.4 L440.0,280.9 L446.0,279.3 L452.0,277.7 L458.0,276.0 L464.0,274.3 L470.0,272.5 L476.0,270.9 L482.0,269.2 L488.0,267.7 L494.0,266.2 L500.0,264.8 L506.0,263.5 L512.0,262.4 L518.0,261.5 L524.0,260.7 L530.0,260.1 L536.0,259.7 L542.0,259.4 L548.0,259.4 L554.0,259.6 L560.0,259.9 L566.0,260.5 L572.0,261.2 L578.0,262.1 L584.0,263.2 L590.0,264.4 L596.0,265.7 L602.0,267.2 L608.0,268.7 L614.0,270.3 L620.0,272.0 L626.0,273.7 L632.0,275.4 L638.0,277.1 L644.0,278.8 L650.0,280.4 L656.0,281.9 L662.0,283.3 L668.0,284.7 L674.0,285.8 L680.0,286.9 L686.0,287.7 L692.0,288.4 L698.0,288.9 L704.0,289.3 L710.0,289.4 L716.0,289.3 L722.0,289.1 L728.0,288.6 L734.0,288.0 L740.0,287.2 L746.0,286.2 L752.0,285.1 L758.0,283.8 L764.0,282.4 L770.0,280.9 L776.0,279.3 L776.0,387.3 L770.0,388.9 L764.0,390.4 L758.0,391.8 L752.0,393.1 L746.0,394.2 L740.0,395.2 L734.0,396.0 L728.0,396.6 L722.0,397.1 L716.0,397.3 L710.0,397.4 L704.0,397.3 L698.0,396.9 L692.0,396.4 L686.0,395.7 L680.0,394.9 L674.0,393.8 L668.0,392.7 L662.0,391.3 L656.0,389.9 L650.0,388.4 L644.0,386.8 L638.0,385.1 L632.0,383.4 L626.0,381.7 L620.0,380.0 L614.0,378.3 L608.0,376.7 L602.0,375.2 L596.0,373.7 L590.0,372.4 L584.0,371.2 L578.0,370.1 L572.0,369.2 L566.0,368.5 L560.0,367.9 L554.0,367.6 L548.0,367.4 L542.0,367.4 L536.0,367.7 L530.0,368.1 L524.0,368.7 L518.0,369.5 L512.0,370.4 L506.0,371.5 L500.0,372.8 L494.0,374.2 L488.0,375.7 L482.0,377.2 L476.0,378.9 L470.0,380.5 L464.0,382.3 L458.0,384.0 L452.0,385.7 L446.0,387.3 L440.0,388.9 L434.0,390.4 L428.0,391.8 L422.0,393.1 L416.0,394.2 L410.0,395.2 L404.0,396.0 L398.0,396.6 L392.0,397.1 L386.0,397.3 L380.0,397.4 L374.0,397.3 L368.0,396.9 L362.0,396.4 L356.0,395.7 L350.0,394.9 L344.0,393.8 L338.0,392.7 L332.0,391.3 L326.0,389.9 L320.0,388.4 L314.0,386.8 L308.0,385.1 L302.0,383.4 L296.0,381.7 L290.0,380.0 L284.0,378.3 L278.0,376.7 L272.0,375.2 L266.0,373.7 L260.0,372.4 L254.0,371.2 L248.0,370.1 L242.0,369.2 L236.0,368.5 L230.0,367.9 L224.0,367.6 L218.0,367.4 L212.0,367.4 L206.0,367.7 L200.0,368.1 L194.0,368.7 L188.0,369.5 L182.0,370.4 L176.0,371.5 L170.0,372.8 L164.0,374.2 L158.0,375.7 L152.0,377.2 L146.0,378.9 L140.0,380.5 L134.0,382.3 L128.0,384.0 L122.0,385.7 L116.0,387.3 L110.0,388.9 L104.0,390.4 L98.0,391.8 L92.0,393.1 L86.0,394.2 L80.0,395.2 L74.0,396.0 L68.0,396.6 L62.0,397.1 L56.0,397.3 L50.0,397.4 L44.0,397.3 L38.0,396.9 L32.0,396.4 L26.0,395.7 L20.0,394.9 L14.0,393.8 L8.0,392.7 L2.0,391.3 L-4.0,389.9 L-10.0,388.4 L-16.0,386.8 L-22.0,385.1 L-28.0,383.4 L-34.0,381.7 L-40.0,380.0 L-46.0,378.3 L-52.0,376.7 L-58.0,375.2 L-64.0,373.7 L-70.0,372.4 L-76.0,371.2 L-82.0,370.1 L-88.0,369.2 L-94.0,368.5 L-100.0,367.9 Z" fill="url(#edgeFade)"/>
+  <path d="M-100.0,259.9 L-94.0,260.5 L-88.0,261.2 L-82.0,262.1 L-76.0,263.2 L-70.0,264.4 L-64.0,265.7 L-58.0,267.2 L-52.0,268.7 L-46.0,270.3 L-40.0,272.0 L-34.0,273.7 L-28.0,275.4 L-22.0,277.1 L-16.0,278.8 L-10.0,280.4 L-4.0,281.9 L2.0,283.3 L8.0,284.7 L14.0,285.8 L20.0,286.9 L26.0,287.7 L32.0,288.4 L38.0,288.9 L44.0,289.3 L50.0,289.4 L56.0,289.3 L62.0,289.1 L68.0,288.6 L74.0,288.0 L80.0,287.2 L86.0,286.2 L92.0,285.1 L98.0,283.8 L104.0,282.4 L110.0,280.9 L116.0,279.3 L122.0,277.7 L128.0,276.0 L134.0,274.3 L140.0,272.5 L146.0,270.9 L152.0,269.2 L158.0,267.7 L164.0,266.2 L170.0,264.8 L176.0,263.5 L182.0,262.4 L188.0,261.5 L194.0,260.7 L200.0,260.1 L206.0,259.7 L212.0,259.4 L218.0,259.4 L224.0,259.6 L230.0,259.9 L236.0,260.5 L242.0,261.2 L248.0,262.1 L254.0,263.2 L260.0,264.4 L266.0,265.7 L272.0,267.2 L278.0,268.7 L284.0,270.3 L290.0,272.0 L296.0,273.7 L302.0,275.4 L308.0,277.1 L314.0,278.8 L320.0,280.4 L326.0,281.9 L332.0,283.3 L338.0,284.7 L344.0,285.8 L350.0,286.9 L356.0,287.7 L362.0,288.4 L368.0,288.9 L374.0,289.3 L380.0,289.4 L386.0,289.3 L392.0,289.1 L398.0,288.6 L404.0,288.0 L410.0,287.2 L416.0,286.2 L422.0,285.1 L428.0,283.8 L434.0,282.4 L440.0,280.9 L446.0,279.3 L452.0,277.7 L458.0,276.0 L464.0,274.3 L470.0,272.5 L476.0,270.9 L482.0,269.2 L488.0,267.7 L494.0,266.2 L500.0,264.8 L506.0,263.5 L512.0,262.4 L518.0,261.5 L524.0,260.7 L530.0,260.1 L536.0,259.7 L542.0,259.4 L548.0,259.4 L554.0,259.6 L560.0,259.9 L566.0,260.5 L572.0,261.2 L578.0,262.1 L584.0,263.2 L590.0,264.4 L596.0,265.7 L602.0,267.2 L608.0,268.7 L614.0,270.3 L620.0,272.0 L626.0,273.7 L632.0,275.4 L638.0,277.1 L644.0,278.8 L650.0,280.4 L656.0,281.9 L662.0,283.3 L668.0,284.7 L674.0,285.8 L680.0,286.9 L686.0,287.7 L692.0,288.4 L698.0,288.9 L704.0,289.3 L710.0,289.4 L716.0,289.3 L722.0,289.1 L728.0,288.6 L734.0,288.0 L740.0,287.2 L746.0,286.2 L752.0,285.1 L758.0,283.8 L764.0,282.4 L770.0,280.9 L776.0,279.3" fill="none" stroke="#fff" stroke-width="2.5" opacity=".85"/>
+  <path d="M-100.0,367.9 L-94.0,368.5 L-88.0,369.2 L-82.0,370.1 L-76.0,371.2 L-70.0,372.4 L-64.0,373.7 L-58.0,375.2 L-52.0,376.7 L-46.0,378.3 L-40.0,380.0 L-34.0,381.7 L-28.0,383.4 L-22.0,385.1 L-16.0,386.8 L-10.0,388.4 L-4.0,389.9 L2.0,391.3 L8.0,392.7 L14.0,393.8 L20.0,394.9 L26.0,395.7 L32.0,396.4 L38.0,396.9 L44.0,397.3 L50.0,397.4 L56.0,397.3 L62.0,397.1 L68.0,396.6 L74.0,396.0 L80.0,395.2 L86.0,394.2 L92.0,393.1 L98.0,391.8 L104.0,390.4 L110.0,388.9 L116.0,387.3 L122.0,385.7 L128.0,384.0 L134.0,382.3 L140.0,380.5 L146.0,378.9 L152.0,377.2 L158.0,375.7 L164.0,374.2 L170.0,372.8 L176.0,371.5 L182.0,370.4 L188.0,369.5 L194.0,368.7 L200.0,368.1 L206.0,367.7 L212.0,367.4 L218.0,367.4 L224.0,367.6 L230.0,367.9 L236.0,368.5 L242.0,369.2 L248.0,370.1 L254.0,371.2 L260.0,372.4 L266.0,373.7 L272.0,375.2 L278.0,376.7 L284.0,378.3 L290.0,380.0 L296.0,381.7 L302.0,383.4 L308.0,385.1 L314.0,386.8 L320.0,388.4 L326.0,389.9 L332.0,391.3 L338.0,392.7 L344.0,393.8 L350.0,394.9 L356.0,395.7 L362.0,396.4 L368.0,396.9 L374.0,397.3 L380.0,397.4 L386.0,397.3 L392.0,397.1 L398.0,396.6 L404.0,396.0 L410.0,395.2 L416.0,394.2 L422.0,393.1 L428.0,391.8 L434.0,390.4 L440.0,388.9 L446.0,387.3 L452.0,385.7 L458.0,384.0 L464.0,382.3 L470.0,380.5 L476.0,378.9 L482.0,377.2 L488.0,375.7 L494.0,374.2 L500.0,372.8 L506.0,371.5 L512.0,370.4 L518.0,369.5 L524.0,368.7 L530.0,368.1 L536.0,367.7 L542.0,367.4 L548.0,367.4 L554.0,367.6 L560.0,367.9 L566.0,368.5 L572.0,369.2 L578.0,370.1 L584.0,371.2 L590.0,372.4 L596.0,373.7 L602.0,375.2 L608.0,376.7 L614.0,378.3 L620.0,380.0 L626.0,381.7 L632.0,383.4 L638.0,385.1 L644.0,386.8 L650.0,388.4 L656.0,389.9 L662.0,391.3 L668.0,392.7 L674.0,393.8 L680.0,394.9 L686.0,395.7 L692.0,396.4 L698.0,396.9 L704.0,397.3 L710.0,397.4 L716.0,397.3 L722.0,397.1 L728.0,396.6 L734.0,396.0 L740.0,395.2 L746.0,394.2 L752.0,393.1 L758.0,391.8 L764.0,390.4 L770.0,388.9 L776.0,387.3" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/>
+</g></g>
+<!-- outline -->
+<path d="M72.6,187.7 C74.6,185.6 77.3,181.7 81.4,178.3 C85.4,175.0 99.0,162.3 106.0,159.6 C113.0,156.9 136.1,159.2 139.4,155.4 C142.8,151.7 133.3,133.6 134.2,128.4 C135.0,123.2 141.9,114.0 146.5,111.8 C151.0,109.5 164.2,109.6 172.0,109.7 C179.8,109.8 202.6,114.7 211.6,112.8 C220.6,110.9 238.9,97.2 246.8,94.1 C254.7,91.0 268.1,85.4 277.6,86.8 C287.1,88.2 316.0,102.8 326.0,105.5 C336.0,108.3 351.7,109.7 361.2,109.7 C370.7,109.7 396.0,107.6 405.2,105.5 C414.4,103.4 427.2,96.6 437.8,92.0 C448.3,87.4 481.3,69.9 493.2,67.0 C505.1,64.2 527.7,68.2 537.2,68.1 C546.7,68.0 564.0,67.1 572.4,66.0 C580.8,64.9 599.6,58.8 607.6,58.7 C615.6,58.6 638.8,60.3 639.3,65.0 C639.8,69.6 620.6,88.6 612.0,97.2 C603.4,105.8 575.1,126.7 568.0,136.7 C560.9,146.7 556.2,168.3 553.0,180.4 C549.9,192.5 543.7,224.5 541.6,237.6 C539.5,250.7 538.6,276.7 535.4,289.6 C532.3,302.5 524.5,333.5 515.2,344.7 C505.9,356.0 472.3,374.5 458.0,383.2 C443.7,391.9 412.3,409.0 396.4,417.5 C380.5,426.0 338.8,446.2 325.1,453.9 C311.4,461.7 292.5,475.1 282.0,482.0 C271.5,488.9 247.5,504.3 238.0,511.1 C228.5,518.0 210.7,533.1 202.8,539.2 C194.9,545.3 181.0,560.0 172.0,562.1 C163.0,564.2 138.0,559.3 128.0,556.9 C118.0,554.5 95.8,545.3 88.4,542.3 C81.0,539.3 71.2,534.4 66.4,531.9 C61.6,529.4 51.1,525.6 48.8,521.5 C46.5,517.4 46.3,503.6 47.0,497.6 C47.8,491.6 52.6,477.2 55.0,471.6 C57.3,466.0 63.7,455.2 66.4,450.8 C69.1,446.4 74.7,439.6 77.8,435.2 C81.0,430.8 88.6,420.6 92.8,414.4 C97.0,408.2 109.3,390.1 113.0,383.2 C116.7,376.3 123.2,363.1 123.6,357.2 C124.0,351.3 118.7,338.7 116.6,334.3 C114.4,330.0 110.6,322.3 106.0,320.8 C101.4,319.3 82.4,325.0 77.8,321.8 C73.3,318.7 68.7,301.5 68.2,294.8 C67.6,288.1 72.8,271.9 73.4,265.7 C74.1,259.4 75.0,247.4 73.4,242.8 C71.9,238.2 62.1,230.7 60.2,227.2 C58.3,223.7 57.1,217.4 57.6,213.7 C58.1,209.9 62.8,199.1 64.6,196.0 C66.4,192.9 70.6,189.8 72.6,187.7 Z" fill="none" stroke="#032E1A" stroke-width="5" stroke-linejoin="round"/>
+</symbol></svg>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="حزب الميثاق القومي السوري - الرئيسية">
+      <svg class="brand-mark" viewBox="0 0 679 602" aria-hidden="true"><use href="#logo"/></svg>
+      <span class="brand-name">حزب الميثاق<br>القومي السوري</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav"><span></span></button>
+    <nav class="nav" id="mainNav" aria-label="القائمة الرئيسية">
+      <a href="#about">من نحن</a>
+      <a href="#charter">الميثاق</a>
+      <a href="#syria">سوريا الطبيعية</a>
+      <a href="#positions">مواقفنا</a>
+      <a href="#program">البرنامج</a>
+      <a href="#statements">البيانات</a>
+      <a class="btn btn-sm" href="#join">انضم إلينا</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div>
+        <h1 id="hero-title">سوريا واحدة،<br>وميثاق يجمعها</h1>
+        <p>حزب وطني يميني معتدل، يعمل من موقع المعارضة السلمية لبناء دولة مؤسسات مستقلة القرار، ويرى في سوريا الطبيعية وحدة جغرافية وتاريخية وحضارية واحدة.</p>
+        <div class="hero-actions">
+          <a class="btn btn-ring" href="#join">انضم إلى الحزب</a>
+          <a class="btn btn-outline-light" href="#charter">اقرأ الميثاق</a>
+        </div>
+      </div>
+      <div class="logo-panel">
+        <svg viewBox="0 0 679 602" role="img" aria-label="شعار الحزب: خريطة سوريا يلفّها شريط بألوان العلم"><use href="#logo"/></svg>
+      </div>
+    </div>
+    <div class="hero-strip">
+      <div class="container">
+        <ul>
+          <li>معارضة سلمية ودستورية</li>
+          <li>قرار وطني مستقل</li>
+          <li>مواطنة متساوية لجميع السوريين</li>
+          <li>وحدة سوريا الطبيعية</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="ribbon" aria-hidden="true"></div>
+
+  <!-- ABOUT -->
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="container about-grid">
+      <div>
+        <h2 class="section-title" id="about-title">من نحن</h2>
+        <p class="about-note">نؤمن بأن الوطن لا يُبنى بالشعارات، بل بالمؤسسات والقانون ووحدة الهدف.</p>
+      </div>
+      <div>
+        <p class="lead">حزب الميثاق القومي السوري حزب سياسي وطني ذو توجه يميني غير متطرف. نقف اليوم في صفّ المعارضة للحكومة القائمة، ونعمل بالوسائل السلمية والدستورية من أجل دولة قوية ذات سيادة، يتساوى فيها المواطنون في الحقوق والواجبات.</p>
+        <p>نستند إلى الهوية السورية الجامعة التي صاغتها الجغرافيا والتاريخ واللغة والحياة المشتركة، ونرفض الطائفية والانغلاق والتطرف بكل أشكاله. ونرى أن الاعتدال ليس ضعفاً، بل هو الطريق الأقصر إلى دولة مستقرة يثق بها أبناؤها.</p>
+        <p>ننافس الآخرين بالبرنامج والحجة، ونقبل بالاحتكام إلى صناديق الاقتراع في انتخابات حرة ونزيهة.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHARTER -->
+  <section class="section charter" id="charter" aria-labelledby="charter-title">
+    <div class="container">
+      <h2 class="section-title" id="charter-title">الميثاق</h2>
+      <p class="lead">ثمانية مبادئ تشكّل العقد الذي يلتزم به أعضاء الحزب أمام السوريين.</p>
+      <div class="charter-list">
+        <article class="article">
+          <span class="art-no">المادة الأولى</span>
+          <h3>وحدة سوريا</h3>
+          <p>سوريا وحدة جغرافية وتاريخية وحضارية واحدة، ووحدتها الوطنية أساس قوّتها واستقرارها.</p>
+        </article>
+        <article class="article">
+          <span class="art-no">المادة الثانية</span>
+          <h3>السيادة والقرار المستقل</h3>
+          <p>القرار السوري يُصنع في سوريا وحدها. نرفض الوصاية والنفوذ الأجنبي أياً كان مصدره.</p>
+        </article>
+        <article class="article">
+          <span class="art-no">المادة الثالثة</span>
+          <h3>المواطنة المتساوية</h3>
+          <p>جميع السوريين متساوون في الحقوق والواجبات، أياً كان دينهم أو مذهبهم أو قوميتهم أو منطقتهم.</p>
+        </article>
+        <article class="article">
+          <span class="art-no">المادة الرابعة</span>
+          <h3>دولة المؤسسات وسيادة القانون</h3>
+          <p>فصل السلطات، وقضاء مستقل، وانتخابات دورية حرة، ومحاسبة كل مسؤول أمام القانون.</p>
+        </article>
+        <article class="article">
+          <span class="art-no">المادة الخامسة</span>
+          <h3>جيش وطني واحد</h3>
+          <p>السلاح بيد الدولة وحدها، ولا مكان للميليشيات ولا للولاءات المسلحة الخارجة عن المؤسسة الوطنية.</p>
+        </article>
+        <article class="article">
+          <span class="art-no">المادة السادسة</span>
+          <h3>اقتصاد حر وعادل</h3>
+          <p>سوق حرة منظّمة تحمي الملكية الخاصة والمنتج المحلي، مع شبكة عدالة اجتماعية تحفظ كرامة الفئات الأضعف.</p>
+        </article>
+        <article class="article">
+          <span class="art-no">المادة السابعة</span>
+          <h3>الهوية والثقافة</h3>
+          <p>اللغة العربية لغة الدولة، وصون التراث السوري بتنوّعه، واحترام الثقافات واللغات المحلية للمكوّنات السورية.</p>
+        </article>
+        <article class="article">
+          <span class="art-no">المادة الثامنة</span>
+          <h3>الاعتدال والوسائل السلمية</h3>
+          <p>نرفض العنف السياسي والتحريض الطائفي والكراهية، ونعمل حصراً عبر العمل السياسي المشروع.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GREATER SYRIA -->
+  <section class="section syria" id="syria" aria-labelledby="syria-title">
+    <div class="container">
+      <h2 class="section-title" id="syria-title">سوريا الطبيعية</h2>
+      <p class="lead">يرى الحزب أن سوريا الطبيعية وحدة متصلة بحكم الجغرافيا والتاريخ والاجتماع والاقتصاد، وأن هذه الأراضي امتداد طبيعي لسوريا:</p>
+      <div class="region-list">
+        <div class="region">
+          <h3>لبنان</h3>
+          <p>جارة الساحل والجبل التي تتشارك مع سوريا الجغرافيا والعائلات والاقتصاد واللغة والتاريخ منذ آلاف السنين.</p>
+        </div>
+        <div class="region">
+          <h3>فلسطين</h3>
+          <p>جنوب سوريا الطبيعية، وقضيتها قضية سورية أصيلة؛ ونعدّ التصدي للمشروع الصهيوني واجباً وطنياً وقومياً.</p>
+        </div>
+        <div class="region">
+          <h3>الأردن</h3>
+          <p>الامتداد الجنوبي الشرقي لبلاد الشام، ترتبط به سوريا بوحدة الأرض وروابط العشائر والتجارة والمصير.</p>
+        </div>
+        <div class="region">
+          <h3>قبرص</h3>
+          <p>الجزيرة المقابلة للساحل السوري، ارتبطت تاريخياً وحضارياً بالمشرق ومدنه المتوسطية.</p>
+        </div>
+        <div class="region">
+          <h3>لواء إسكندرون</h3>
+          <p>أرض سورية اقتُطعت عام 1939 في ظل الانتداب الفرنسي، ولا يزال أهلها وتاريخها جزءاً من الذاكرة الوطنية السورية.</p>
+        </div>
+        <div class="region">
+          <h3>كيليكيا</h3>
+          <p>الامتداد الشمالي الغربي لسوريا الطبيعية، وقد شكّلت عبر التاريخ بوابة مشتركة بين سواحل الشام وأناضول الجنوب.</p>
+        </div>
+      </div>
+      <div class="syria-method">
+        <h3>كيف نسعى إلى ذلك؟</h3>
+        <p>بالوسائل السياسية والثقافية والاقتصادية السلمية، وبالتعاون بين الشعوب ووفق إرادتها الحرة، ومع احترام التنوع والحقوق المتساوية لجميع سكان المنطقة. نرفض الحرب والعدوان والتوسع بالقوة.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- POSITIONS -->
+  <section class="section" id="positions" aria-labelledby="positions-title">
+    <div class="container">
+      <h2 class="section-title" id="positions-title">مواقفنا</h2>
+      <p class="lead">أربعة مواقف تحدد موقع الحزب على الخريطة السياسية.</p>
+      <div class="positions-grid">
+        <div class="position">
+          <h3>ضد المشروع الصهيوني</h3>
+          <p>نعارض المشروع الصهيوني بوصفه مشروعاً سياسياً استيطانياً توسعياً يهدد أمن المنطقة وحقوق شعوبها. خلافنا مع هذا المشروع السياسي، وليس مع أي دين أو جماعة.</p>
+        </div>
+        <div class="position">
+          <h3>ضد النفوذ الإيراني</h3>
+          <p>نرفض النفوذ الإيراني في سوريا ومحيطها، ونرفض أي دور لقوى أجنبية أو ميليشيات مرتبطة بها في القرار السوري أو في مؤسسات الدولة.</p>
+        </div>
+        <div class="position">
+          <h3>معارضة للحكومة الحالية</h3>
+          <p>نحن حزب معارضة. ننتقد سياسات الحكومة الحالية ونقدّم البدائل بالوسائل السلمية والدستورية، ونطالب بالشفافية والمساءلة وانتخابات حرة ونزيهة.</p>
+        </div>
+        <div class="position">
+          <h3>ضد البعث والاشتراكية</h3>
+          <p>نعارض حكم الحزب الواحد والاقتصاد الموجَّه اللذين ارتبطا بتجربة البعث والتيارات الاشتراكية، ونواجههما بالبرنامج والتنافس السياسي المفتوح لا بالإقصاء.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ribbon" aria-hidden="true"></div>
+
+  <!-- PROGRAM -->
+  <section class="section program" id="program" aria-labelledby="program-title">
+    <div class="container">
+      <h2 class="section-title" id="program-title">البرنامج السياسي</h2>
+      <p class="lead">ما نعمل من أجله في الحكم والاقتصاد والأمن والمجتمع.</p>
+      <div class="program-grid">
+        <div class="program-block">
+          <h3>الحكم والسياسة</h3>
+          <ul>
+            <li>دستور يحدد الصلاحيات ويحفظ الحقوق</li>
+            <li>انتخابات دورية حرة بإشراف مستقل</li>
+            <li>قضاء مستقل وإدارة محلية فعّالة</li>
+            <li>مكافحة الفساد ونشر بيانات المال العام</li>
+          </ul>
+        </div>
+        <div class="program-block">
+          <h3>الاقتصاد</h3>
+          <ul>
+            <li>سوق حرة منظّمة وحماية الملكية الخاصة</li>
+            <li>دعم الصناعة والزراعة والمنتج المحلي</li>
+            <li>بيئة جاذبة للاستثمار الوطني والاغترابي</li>
+            <li>عدالة اجتماعية وحدّ أدنى للحماية الاجتماعية</li>
+          </ul>
+        </div>
+        <div class="program-block">
+          <h3>الأمن والسيادة</h3>
+          <ul>
+            <li>جيش وطني واحد ومهني بعيد عن الحزبية</li>
+            <li>حصر السلاح بيد الدولة</li>
+            <li>إنهاء كل نفوذ عسكري أو أمني أجنبي</li>
+            <li>سياسة خارجية مستقلة قائمة على المصلحة الوطنية</li>
+          </ul>
+        </div>
+        <div class="program-block">
+          <h3>التعليم والثقافة</h3>
+          <ul>
+            <li>تعليم حديث يعزّز التفكير والانتماء الوطني</li>
+            <li>صون التراث والآثار والذاكرة السورية</li>
+            <li>دعم اللغة العربية والبحث العلمي</li>
+          </ul>
+        </div>
+        <div class="program-block">
+          <h3>المجتمع</h3>
+          <ul>
+            <li>مواطنة متساوية لجميع المكوّنات السورية</li>
+            <li>مواجهة الخطاب الطائفي والتحريض</li>
+            <li>تمكين الشباب والمرأة في الحياة العامة</li>
+          </ul>
+        </div>
+        <div class="program-block">
+          <h3>الوحدة الإقليمية</h3>
+          <ul>
+            <li>تعزيز التكامل الاقتصادي والثقافي مع الجوار</li>
+            <li>حرية التنقل والتجارة بين بلاد الشام</li>
+            <li>العمل السلمي لتحقيق وحدة سوريا الطبيعية</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATEMENTS -->
+  <section class="section" id="statements" aria-labelledby="statements-title">
+    <div class="container">
+      <h2 class="section-title" id="statements-title">بيانات الحزب</h2>
+      <div class="statements">
+        <article class="statement">
+          <h3>وحدة القرار الوطني ورفض الوصاية الخارجية</h3>
+          <p>يؤكد الحزب أن استقلال القرار السوري شرط لأي استقرار، ويدعو إلى إخراج كل نفوذ أجنبي من مؤسسات الدولة وحصر السلاح بيد الجيش الوطني.</p>
+        </article>
+        <article class="statement">
+          <h3>انتخابات حرة ودستور يحفظ حقوق السوريين</h3>
+          <p>يدعو الحزب إلى مسار سياسي واضح ينتهي بانتخابات حرة ونزيهة، ودستور يضمن الحريات ويفصل بين السلطات.</p>
+        </article>
+        <article class="statement">
+          <h3>الاقتصاد الحر وحماية المنتج المحلي</h3>
+          <p>يعرض الحزب رؤيته لاقتصاد منتج بديل عن الاقتصاد الموجَّه، يشجّع المبادرة الخاصة ويوفّر الحماية الاجتماعية للفئات الأضعف.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section class="section join" id="join" aria-labelledby="join-title">
+    <div class="container join-grid">
+      <div>
+        <h2 class="section-title" id="join-title">انضم إلينا</h2>
+        <p class="lead">العضوية مفتوحة لكل سوري وسورية يؤمنون بالميثاق ويلتزمون بالعمل السلمي والقانوني.</p>
+        <p>املأ الطلب وسيتواصل معك مسؤول التنظيم في منطقتك. يمكنك أيضاً دعم الحزب بالتطوع أو بنشر رسالته في محيطك.</p>
+      </div>
+      <div class="join-form">
+        <form id="joinForm" novalidate>
+          <div class="field">
+            <label for="fname">الاسم الكامل</label>
+            <input type="text" id="fname" name="fname" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="femail">البريد الإلكتروني</label>
+            <input type="email" id="femail" name="femail" autocomplete="email" dir="ltr" style="text-align:right" required>
+          </div>
+          <div class="field">
+            <label for="fplace">بلد الإقامة والمدينة</label>
+            <input type="text" id="fplace" name="fplace" autocomplete="address-level2" required>
+          </div>
+          <div class="field">
+            <label for="fphone">رقم الهاتف (اختياري)</label>
+            <input type="tel" id="fphone" name="fphone" autocomplete="tel" dir="ltr" style="text-align:right">
+          </div>
+          <div class="field">
+            <label for="fmsg">لماذا تريد الانضمام؟</label>
+            <textarea id="fmsg" name="fmsg"></textarea>
+          </div>
+          <label class="check">
+            <input type="checkbox" id="fagree" required>
+            <span>اطّلعت على الميثاق وألتزم بمبادئه وبالعمل السلمي.</span>
+          </label>
+          <button type="submit" class="btn">إرسال طلب الانضمام</button>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="ribbon" aria-hidden="true"></div>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <svg class="footer-logo" viewBox="0 0 679 602" aria-hidden="true"><use href="#logo"/></svg>
+      <div class="footer-brand">حزب الميثاق القومي السوري</div>
+      <p>حزب وطني معارض، يعمل بالوسائل السلمية من أجل دولة مؤسسات مستقلة القرار ووحدة سوريا الطبيعية.</p>
+    </div>
+    <div>
+      <h4>روابط سريعة</h4>
+      <ul>
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="#charter">الميثاق</a></li>
+        <li><a href="#syria">سوريا الطبيعية</a></li>
+        <li><a href="#positions">مواقفنا</a></li>
+        <li><a href="#program">البرنامج</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>تواصل معنا</h4>
+      <ul>
+        <li>البريد: <a href="mailto:info@party.example" dir="ltr">info@party.example</a></li>
+        <li>الهاتف: <span dir="ltr">+000 000 0000</span></li>
+        <li>المقر: سوريا</li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">© 2026 حزب الميثاق القومي السوري. جميع الحقوق محفوظة.</div>
+</footer>
+
+<script>
+(function () {
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  toggle.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // نموذج الانضمام: التحقق من الحقول في المتصفح فقط.
+  // لإرسال الطلبات فعلياً يجب ربط النموذج بخادم أو خدمة نماذج.
+  var form = document.getElementById('joinForm');
+  var status = document.getElementById('formStatus');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('fname').value.trim();
+    var email = document.getElementById('femail').value.trim();
+    var place = document.getElementById('fplace').value.trim();
+    var agree = document.getElementById('fagree').checked;
+    var okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    status.hidden = false;
+    if (!name || !place || !okEmail) {
+      status.className = 'form-status error';
+      status.textContent = 'يرجى تعبئة الاسم والبريد الإلكتروني الصحيح وبلد الإقامة.';
+      return;
+    }
+    if (!agree) {
+      status.className = 'form-status error';
+      status.textContent = 'يرجى الموافقة على الالتزام بالميثاق لمتابعة الطلب.';
+      return;
+    }
+    status.className = 'form-status';
+    status.textContent = 'شكراً ' + name + '، تم تسجيل طلب انضمامك وسنتواصل معك قريباً.';
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>
