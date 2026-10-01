@@ -627,121 +627,99 @@ ul { margin: 0; padding: 0; list-style: none; }
 (function () {
   var toggle = document.getElementById('navToggle');
   var nav = document.getElementById('mainNav');
-  if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    nav.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') {
-        nav.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-      }
-    });
-  }
+  toggle.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
 
-  // نموذج الانضمام المطور للإرسال إلى تليغرام
+  // ===== إعدادات تلغرام =====
+  var TG_TOKEN = '8707663297:AAH1Ibk3tVKzwkTi7wRncS68wAA13hCkxoQ';
+  var TG_CHAT_ID = '8272720130';
+
   var form = document.getElementById('joinForm');
   var status = document.getElementById('formStatus');
+  var submitBtn = form.querySelector('button[type="submit"]');
+  var sending = false;
 
-  if (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-
-      // جلب قيم الحقول الأساسية والاختيارية
-      var name = document.getElementById('fname').value.trim();
-      var email = document.getElementById('femail').value.trim();
-      var place = document.getElementById('fplace').value.trim();
-      var agree = document.getElementById('fagree').checked;
-      
-      // جلب الهاتف والسبب
-      var phoneInput = document.getElementById('fphone');
-      var reasonInput = document.getElementById('freason');
-      var phone = phoneInput ? phoneInput.value.trim() : 'غير محدد';
-      var reason = reasonInput ? reasonInput.value.trim() : 'غير محدد';
-
-      var okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-      
-      if (status) {
-        status.hidden = false;
-      }
-
-      // 1. التحقق من الحقول
-      if (!name || !place || !okEmail) {
-        if (status) {
-          status.className = 'form-status error';
-          status.textContent = 'يرجى تعبئة الاسم والبريد الإلكتروني الصحيح وبلد الإقامة.';
-        }
-        return;
-      }
-      if (!agree) {
-        if (status) {
-          status.className = 'form-status error';
-          status.textContent = 'يرجى الموافقة على الالتزام بالميثاق لمتابعة الطلب.';
-        }
-        return;
-      }
-
-      // 2. تحديث الحالة إلى جاري الإرسال
-      if (status) {
-        status.className = 'form-status';
-        status.textContent = 'جاري إرسال طلبك، يرجى الانتظار...';
-      }
-
-      // بيانات تليغرام الخاصة بك
-      var telegramToken = '8707663297:AAH1Ibk3tVKzwkTi7wRncS68wAA13hCkxoQ';
-      var chatId = '8272720130';
-
-      // صياغة نص الرسالة المراد إرسالها
-      var message = 
-        "🔔 *طلب انضمام جديد للحزب* 🔔\n\n" +
-        "👤 *الاسم الكامل:* " + name + "\n" +
-        "📧 *البريد الإلكتروني:* " + email + "\n" +
-        "📍 *بلد الإقامة والمدينة:* " + place + "\n" +
-        "📞 *رقم الهاتف:* " + phone + "\n" +
-        "📝 *سبب الرغبة في الانضمام:* " + reason;
-
-      // [تم التصحيح هنا] إضافة السلاش / المفقود بعد كلمة bot ليصبح الرابط سليماً
-      var url = 'https://telegram.org' + telegramToken + '/sendMessage';
-
-      // 3. إرسال البيانات إلى تليغرام API
-      fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-              chat_id: chatId,
-              text: message,
-              parse_mode: 'Markdown'
-          })
-      })
-      .then(function(response) { return response.json(); })
-      .then(function(data) {
-          if (data.ok) {
-              if (status) {
-                status.className = 'form-status success'; 
-                status.textContent = 'شكراً ' + name + '، تم تسجيل طلب انضمامك بنجاح وسنتواصل معك قريباً.';
-              }
-              form.reset();
-          } else {
-            if (status) {
-              status.className = 'form-status error';
-              status.textContent = 'حدث خطأ في النظام أثناء إرسال البيانات، يرجى المحاولة لاحقاً.';
-            }
-            console.error('Telegram Error:', data);
-          }
-      })
-      .catch(function(error) {
-          if (status) {
-            status.className = 'form-status error';
-            status.textContent = 'فشل الاتصال بالخادم، يرجى التحقق من اتصال الإنترنت.';
-          }
-          console.error('Fetch Error:', error);
-      });
-    });
+  function show(msg, isError) {
+    status.hidden = false;
+    status.className = isError ? 'form-status error' : 'form-status';
+    status.textContent = msg;
   }
+
+  function val(id) { return document.getElementById(id).value.trim(); }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sending) return;
+
+    var name = val('fname');
+    var email = val('femail');
+    var place = val('fplace');
+    var phone = val('fphone');
+    var msg = val('fmsg');
+    var agree = document.getElementById('fagree').checked;
+    var okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    if (!name || !place || !okEmail) {
+      show('يرجى تعبئة الاسم والبريد الإلكتروني الصحيح وبلد الإقامة.', true);
+      return;
+    }
+    if (!agree) {
+      show('يرجى الموافقة على الالتزام بالميثاق لمتابعة الطلب.', true);
+      return;
+    }
+
+    var text =
+      '📩 طلب انضمام جديد\n' +
+      '━━━━━━━━━━━━━━\n' +
+      '👤 الاسم: ' + name + '\n' +
+      '📧 البريد: ' + email + '\n' +
+      '📍 بلد الإقامة/المدينة: ' + place + '\n' +
+      '📞 الهاتف: ' + (phone || 'غير مذكور') + '\n' +
+      '💬 سبب الانضمام: ' + (msg || 'غير مذكور') + '\n' +
+      '━━━━━━━━━━━━━━\n' +
+      '🕒 ' + new Date().toLocaleString('ar-SY');
+
+    // حد تلغرام الأقصى للرسالة 4096 حرفاً
+    if (text.length > 4000) text = text.slice(0, 4000) + '…';
+
+    sending = true;
+    submitBtn.disabled = true;
+    show('جارٍ إرسال الطلب...', false);
+
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 15000);
+
+    fetch('https://api.telegram.org/bot' + TG_TOKEN + '/sendMessage', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: TG_CHAT_ID, text: text }),
+      signal: ctrl.signal
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (!data.ok) throw new Error(data.description || 'telegram error');
+        show('شكراً ' + name + '، تم إرسال طلب انضمامك وسنتواصل معك قريباً.', false);
+        form.reset();
+      })
+      .catch(function (err) {
+        console.error('Telegram send failed:', err);
+        show('تعذّر إرسال الطلب حالياً، يرجى المحاولة لاحقاً أو مراسلتنا عبر البريد الإلكتروني.', true);
+      })
+      .finally(function () {
+        clearTimeout(timer);
+        sending = false;
+        submitBtn.disabled = false;
+      });
+  });
 })();
 </script>
-
-
 </body>
 </html>
